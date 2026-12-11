@@ -1,0 +1,18 @@
+{
+  "release": "TILEBRANE-CMS-v0.2.0",
+  "v010_preserved_unmodified": true,
+  "seed_families": {
+    "v010_retired": {
+      "dev": [101, 102, 103],
+      "validation": [201, 202, 203],
+      "confirmation": [301, 302, 303]
+    },
+    "v020_active": {
+      "dev": [401, 402, 403],
+      "validation": [501, 502, 503],
+      "hardware": [601, 602, 603],
+      "confirmation": [701, 702, 703, 704, 705]
+    }
+  },
+  "isolation_policy": "All discriminating experiments (ADV-08..ADV-13) and v0.2.0 hyperparameter/architecture development use ONLY dev [401..403] and validation [501..503]. Hardware experiments use [601..603]. Confirmation seeds [701..705] are strictly untouched until PROTOCOLS-v0.2.0.md is frozen."
+}

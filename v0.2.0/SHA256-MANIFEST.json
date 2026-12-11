@@ -1,0 +1,105 @@
+{
+  "release": "TILEBRANE-CMS-v0.2.0",
+  "v010_base_tag": "v0.1.0",
+  "v010_base_commit": "06e0035",
+  "date": "2026-12-10",
+  "file_count": 24,
+  "files": {
+    "PROTOCOLS-v0.2.0.md": {
+      "bytes": 9789,
+      "sha256": "bdaa35cc6d7e37fa877504d2ad9d69d28226c6b6c39cfe86681a58ca0bfdd539"
+    },
+    "README.md": {
+      "bytes": 6014,
+      "sha256": "52a8c571e03896eae4ed5c67f72e68ed78343de2feb18dabc9ce7b6c5a3508d9"
+    },
+    "SEEDS-v0.2.0.json": {
+      "bytes": 716,
+      "sha256": "4498137991139cd5ffeae4cb9dcf0b028d1b0d92fd882af83c528606fdfdb593"
+    },
+    "docs/TILEBRANE-CMS-v0.2.0-REPORT.md": {
+      "bytes": 12500,
+      "sha256": "1a387d97346f38e9e92783f95948cfecfb28d43264628768aeb43655773284b0"
+    },
+    "hardware/telemetry.py": {
+      "bytes": 19706,
+      "sha256": "3f99c8956a76d610565537d87a9d0d3f8b0d9a47a048eaaa77fce5ecd173e50e"
+    },
+    "plots/01_adv08_adv11_adv13_discriminating.png": {
+      "bytes": 296932,
+      "sha256": "a56f177526bf0afe5498ff424bb43beb783cd1c47b9fc2278ebe91883b1b3f65"
+    },
+    "plots/02_adv09_adv10_adv12_topology_memory_geometry.png": {
+      "bytes": 200028,
+      "sha256": "7f4eed694876504391d6700abcecab0030a6bf1c0df0fd5e74079bcf999d58c4"
+    },
+    "plots/03_v020_confirmation_heatmap.png": {
+      "bytes": 441670,
+      "sha256": "d129a60dde7b88be2d00f6968313c8aa9154c002e8a6e9a7c6c586f5ef7b5f66"
+    },
+    "plots/04_v020_grayskull_l1_dual_e4.png": {
+      "bytes": 209422,
+      "sha256": "cfa13b2912e3ee8d6d2a8295f1cc9f8538c59aff74d4afd192b9db3205966caf"
+    },
+    "results/phase1_adv08_adv11_adv13.json": {
+      "bytes": 38043,
+      "sha256": "44e8c446b0b02fd6871116b8edda336eb9bb1a9e6e6ced7ada64a2075ddcb1f5"
+    },
+    "results/phase1_adv09_adv10_adv12.json": {
+      "bytes": 16489,
+      "sha256": "d888a0e41e98d238dfcc28fc40f4b6c9f1b2a46ef732a4466240e1a9811c2707"
+    },
+    "results/stage_e_v020_grayskull.json": {
+      "bytes": 19285,
+      "sha256": "ede5f1a5120e4f137a9c453cdab01307ba75b2ed05cb3bca90573cf5f8d11207"
+    },
+    "results/stage_e_v020_telemetry.csv": {
+      "bytes": 5622,
+      "sha256": "92e9f022704bf31440b0a86b93ec8337d8ba4385aec49797c7dd90c19e9fc2c2"
+    },
+    "results/v020_benchmark_confirm.json": {
+      "bytes": 45599,
+      "sha256": "c2160dce55a6f2297cbb27d2b8f01d44e55c90b86d4cb81e4fcb86d77985ce4e"
+    },
+    "results/v020_benchmark_val.json": {
+      "bytes": 40186,
+      "sha256": "574efcfef6ed4b11574538570063f5eee7a125d1323834cfd8670e626cff1fab"
+    },
+    "src/exp_adv08_adv11_adv13.py": {
+      "bytes": 33943,
+      "sha256": "c108a275c1770978ae4b558d2d11c70385b76067e85503f8cd9013702ecbfef2"
+    },
+    "src/exp_adv09_adv10_adv12.py": {
+      "bytes": 29864,
+      "sha256": "5ed1b28daa5106d2ce2c6cfbb74f348ab57ec704607df183fcc5ba33761fc2b2"
+    },
+    "src/geometry.py": {
+      "bytes": 9121,
+      "sha256": "7c0ae6f33ea624e589e56e3e9060c99e0fb4fedfbd57e664e1975f916040ee8c"
+    },
+    "src/models_v020.py": {
+      "bytes": 25890,
+      "sha256": "143f55f1ef42df1ed41fb29e4814613f147cc9a61306636dcc8695307fc10b5d"
+    },
+    "src/plot_v020_results.py": {
+      "bytes": 15366,
+      "sha256": "1051541a91231cc52e4d07ff2c3340b940db2e92300f34c2bb645f03ed0d639d"
+    },
+    "src/run_stage_e_v020_grayskull.py": {
+      "bytes": 35503,
+      "sha256": "3e1454c3159314c837b668eed740cd08c95a614cd9e52e28b16766aa6fc50295"
+    },
+    "src/run_v020_benchmark.py": {
+      "bytes": 10334,
+      "sha256": "fdb419b2c31bbaab9ce93ca17fc2798cb685753e04eb1080ecce32fb6c72806f"
+    },
+    "src/tasks_v020.py": {
+      "bytes": 13715,
+      "sha256": "2604ce2b161f95323ba8a338a9e6f7d96ac5969255d31694dffb04345bb28485"
+    },
+    "tests/test_v020_suite.py": {
+      "bytes": 5463,
+      "sha256": "a33f50e8c192d2d7b4b360d4631979f335954f9e2e7844e09edebe1bf44c0150"
+    }
+  }
+}
