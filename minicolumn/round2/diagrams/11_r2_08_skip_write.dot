@@ -1,0 +1,22 @@
+digraph skip {
+    graph [bgcolor="#0d1117", fontname="Helvetica", fontcolor="#e6edf3", labelloc="t", fontsize=20, pad=0.4, nodesep=0.35, ranksep=0.55];
+    node  [fontname="Helvetica", fontcolor="#e6edf3", color="#30363d", style="filled,rounded", shape=box, penwidth=2, margin="0.25,0.18", fillcolor="#161b22", fontsize=12];
+    edge  [color="#8b949e", fontname="Helvetica", fontcolor="#adbac7", penwidth=1.6, arrowsize=0.9, fontsize=11];
+    graph [rankdir=LR, label="R2-08 (exploratory, 2 seeds, paired): letting slots SKIP writes — the soft gate works, the pre-registered hard gate does not"];
+    prob [label="R2-02/R2-04 problem\nevery tick claims a slot\n→ delay ticks evict items\nassoc2 delay 16: 0.25 · MC-03 d32 delay 16: 0.32", color="#f85149", fillcolor="#2b1214"];
+    subgraph cluster_st { label="skip_st  (hard write/skip, straight-through) — PRE-REGISTERED FAVOURITE"; style="rounded"; color="#f85149"; fontcolor="#f85149";
+        st_rule [label="forward: w = 1[g > 0.5]  (exact replace / exact skip)\nbackward: dw/dg = 1"];
+        st_out [label="gate collapses to 'never write'\nitems written 10–13 % · clue A 5–13 % · fillers ≤ 1 %\nMC-03 0.25–0.48 · assoc2 delay 16: 0.65", color="#f85149", fillcolor="#2b1214"];
+        st_rule -> st_out;
+    }
+    subgraph cluster_soft { label="skip_soft  (continuous blend) — predicted WORSE (H2-13d contradicted)"; style="rounded"; color="#3fb950"; fontcolor="#3fb950";
+        so_rule [label="slot ← (1−g)·slot + g·new\nG ← (1−g)·G + g   (weakest slot)"];
+        so_mech [label="learned gate: store content, skip time\nitems 100 % · clue A 100 % · fillers 0.1–0.3 %", color="#3fb950"];
+        so_out [label="assoc2: delay 16 / 32 = 1.00 / 1.00 (paired +0.75)\nMC-03 d32 delay 16 = 0.998 (vs slots +0.68, vs delta +0.14)\nmatches unbounded attention at fixed 2 KB", color="#3fb950", fillcolor="#12261a"];
+        so_rule -> so_mech -> so_out;
+    }
+    front [label="long-horizon frontier revised (delay 48):\nskip_soft d24 1216 B · 0.955  >  delta d24 1216 B · 0.831\nskip_soft d32 2112 B · 0.979  >  delta d32 2112 B · 0.856\nunbounded 0.996 needs ≥ 3840 B, grows with T", color="#d29922", fillcolor="#2a2110"];
+    open1 [shape=note, label="OPEN: skip_soft d48 collapses at delay 32/48 (≈ 0.2, outside training range)\nuntested hypothesis: empty slots absorb filler blends and dilute reads\nOPEN: soft winner is post hoc → needs confirm2 · ST failure may be recipe-specific", color="#8b949e", fontsize=11];
+    prob -> st_rule; prob -> so_rule; so_out -> front [color="#d29922"];
+    so_out -> open1 [style=dashed];
+}

@@ -7,6 +7,7 @@
   - n = 5.
 - **R2-02 to R2-06** are *exploratory*: dev2 seeds 5000–5001, two seeds each, no acceptance thresholds.
 - **R2-07** is a single-device hardware measurement (hw2 seed 8000).
+- **R2-08** (slot skip-write follow-up) is exploratory: dev2, paired against the R2-02 and R2-04 baselines. Its hypotheses and thresholds were registered before running.
 
 Negative and null results are retained.
 
@@ -286,6 +287,73 @@ How this result was obtained:
 - The saved checkpoints were therefore evaluated with `--eval_only`, using the identical evaluation code.
 - That path was validated by re-evaluating the 3000-step oracle-delta checkpoints: every metric and the checkpoint sha256 matched the recorded values exactly (`results/r2_06_dev2_s3000_oracle-delta_evalonly.json`).
 - The training curves and wall time of the 9000-step run were lost.
+
+## R2-08 — slot memory with a trainable skip-write (EXPLORATORY follow-up)
+
+**Motivation.** In R2-02 and R2-04, slot memories collapsed with delay because every tick claimed a slot.
+
+**What was tested.** Two new write policies (`r2/memory.py`), each with the same state as plain slots (1056 floats at d = 32):
+- **skip_st**: an exact write-or-skip in the forward pass, with a straight-through gradient to the gate;
+- **skip_soft**: a continuous blend, slot ← (1−g)·slot + g·new.
+
+Both evict the weakest slot.
+
+**Method.**
+- The R2-02 and R2-04 job functions were reused unchanged, with the same seeds and evaluation episodes, so all comparisons are paired.
+- Hypotheses H2-13a–d and their thresholds were registered in `HYPOTHESES-R2.md` before any R2-08 code ran.
+- Files:
+  - results: `results/r2_08_dev2.json`;
+  - tables: `results/R2-08-TABLES-dev2.md`;
+  - verdicts: `results/r2_08_dev2_verdicts.json` (from `tools/r2_08_report.py`);
+  - checkpoints: `checkpoints/r2_02/slots_skip_*` and `checkpoints/r2_04/slots_skip_*`.
+
+### Pre-registered verdicts: the predicted winner was wrong
+
+| id | prediction | result | verdict |
+|---|---|---|---|
+| H2-13a | skip_st removes the assoc2 delay collapse | delay 16 / 32: 0.65 / 0.31; P ≤ 16 drops to 0.59 | **INCONCLUSIVE** (fails the "supported" bar; above the "contradicted" bar at delay 16) |
+| H2-13b | skip_st on MC-03, d = 32, delay 16 ≥ 0.80 | 0.331 (plain slots 0.321) | **CONTRADICTED** |
+| H2-13c | skip_st write weight: items − fillers ≥ 0.5 | 0.12 (assoc2), 0.19 (MC-03) | **CONTRADICTED** |
+| H2-13d | skip_soft worse than skip_st by ≥ 0.05 | skip_soft **better** by 0.35 (assoc2) and 0.67 (MC-03) | **CONTRADICTED** (opposite direction) |
+
+### What actually happened (seed means; paired diffs list both seeds)
+
+**`skip_soft` removes the delay collapse.**
+
+| task | setting | skip_soft | baseline | paired diff |
+|---|---|---|---|---|
+| assoc2 | delay 16 | **1.000** | slots_weakest 0.250 | +0.743 / +0.758 |
+| assoc2 | delay 32 | **1.000** | slots_weakest 0.244 | — |
+| assoc2 | P = 4 / 8 / 16 | **1.000** | — | — |
+| assoc2 | P = 24 | 0.691 | slots_weakest 0.676 | +0.016 |
+| assoc2 | irrelevant = 16 | 1.000 | — | — |
+| MC-03, d = 32 | delay 16 | **0.998** | plain slots 0.321 | +0.685 / +0.668 |
+| MC-03, d = 32 | delay 16 | 0.998 | delta 0.854 | +0.149 / +0.139 |
+| MC-03, d = 32 | delay 16 | 0.998 | unbounded attention 0.998 | — |
+| MC-03, d = 24 | delay 48 | 0.955 | delta 0.831 | +0.119 / +0.130 |
+
+- At P = 24 capacity still binds (0.691 vs 0.676), as it should.
+- **Mechanism (from checkpoints, MC-03, d = 32, delay 16):** skip_soft writes **100 %** of item ticks and 100 % of clue-A ticks with g > 0.5, but only **0.1–0.3 %** of filler ticks. The gate learned exactly "store content, skip time". So the H2-13c mechanism holds, but for the soft variant.
+- **New long-horizon frontier:**
+  - At delay 48, skip_soft with d = 24 (1216 B, 0.955) and d = 32 (2112 B, 0.979) dominate delta at equal bytes (0.831 / 0.856).
+  - Unbounded attention is still higher (0.996), but needs ≥ 3840 B and grows with T.
+  - This revises the R2-04 conclusion that "slots leave the long-horizon frontier". That was a property of write-every-tick slots, not of slot memory.
+
+**`skip_st` collapses to "never write".**
+- From the same checkpoints: only **10–13 %** of item ticks and 5–13 % of clue-A ticks are written, against ≤ 1 % of fillers.
+- The hard skip learned to skip, but it also skips the content. Accuracy stays at or below plain slots: MC-03 0.25–0.48; assoc2 0.31–0.78 with large seed spread.
+- Likely reason (not tested): at w = 0 the straight-through gradient sees only the local cost of displacing the evicted slot. The benefit of storing an item is realised many ticks later through the read, so the gradient is biased toward skipping. The soft blend delivers that benefit continuously.
+
+### Unexplained regression (open)
+
+skip_soft at **d = 48** collapses at delays 32 and 48: 0.191 / 0.161 and 0.228 / 0.181 per seed. Both delays are outside the 1–16 training range. d = 24 and 32 stay ≥ 0.95.
+
+Hypothesis, *not* tested: with 24 slots, about 14 slots remain empty after the write phase. Small-weight filler blends (g ≈ 0.09) accumulate in many of them, diluting the read. Smaller memories have fewer empty slots to absorb junk. Test this by reading the attention mass on filler-written slots.
+
+### Status
+
+- Two seeds; exploratory.
+- skip_soft emerged as the winner **post hoc**, against the registered prediction. Any claim for it needs a fresh confirmation run (confirm2) with its own frozen thresholds.
 
 ## Protocol deviations
 

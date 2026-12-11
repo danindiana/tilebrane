@@ -16,6 +16,10 @@ Kinds
   delta      matrix memory  M <- lam M + g (v - M k) k^T, unit keys
   hybrid     n_s 'weakest' slots + a compressed delta matrix over a lower-dim key; both written
              every step; r = a_s r_slots + a_m r_matrix (learned a_s, a_m)
+  slots + policy 'skip_st'   (R2-08) weakest-slot eviction, but the write itself can be SKIPPED:
+             forward w = 1[g > 0.5] (exact replace or exact skip), backward dw/dg = 1
+             (straight-through), so the gate learns when not to spend a slot. Same state.
+  slots + policy 'skip_soft' (R2-08) slot <- (1-g) slot + g new, G <- (1-g) G + g (continuous blend)
   unbounded  slots with n = T_max and FIFO (never evicts within an episode): unrestricted attention
 
 NB: sharpening the read of a matrix memory (e.g. a nonlinearity on M q) is NOT equivalent to
@@ -39,7 +43,7 @@ class SlotMemory(nn.Module):
     def __init__(self, n: int, d_k: int, d_v: int, policy: str = "weakest", beta: float = 8.0,
                  hard: bool = False, lam: float = 0.98):
         super().__init__()
-        assert policy in ("fifo", "weakest", "gated")
+        assert policy in ("fifo", "weakest", "gated", "skip_st", "skip_soft")
         self.n, self.d_k, self.d_v, self.policy, self.hard, self.lam = n, d_k, d_v, policy, hard, lam
         self.log_beta = nn.Parameter(torch.tensor(math.log(beta)))
 
@@ -74,6 +78,15 @@ class SlotMemory(nn.Module):
         B = k.shape[0]
         g = g.reshape(B)
         k = _unit(k)
+        if self.policy in ("skip_st", "skip_soft"):  # R2-08: skippable weakest-slot write
+            G = st["G"] * self.lam
+            slot = G.argmin(-1)
+            w = ((g > 0.5).to(k.dtype) + g - g.detach()) if self.policy == "skip_st" else g
+            u = torch.nn.functional.one_hot(slot, self.n).to(k.dtype) * w[:, None]
+            K = st["K"] * (1 - u)[..., None] + u[..., None] * k[:, None, :]
+            V = st["V"] * (1 - u)[..., None] + u[..., None] * v[:, None, :]
+            Gn = G * (1 - u) + u * (g[:, None] if self.policy == "skip_st" else 1.0)
+            return {"K": K, "V": V, "G": Gn, "ptr": st["ptr"] + (w.detach() > 0.5).long()}
         G = st["G"] * (self.lam if self.policy == "weakest" else 1.0)
         if self.policy == "weakest":
             slot = G.argmin(-1)

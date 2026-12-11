@@ -26,6 +26,9 @@ The round-1 "recurrence lesion" is now split into two separate effects:
 
 1. **No single bounded primitive wins.** The failure modes are complementary:
    - **Bounded slots** are exact up to capacity, robust to key correlation, and good at short horizons. They collapse when time (delay ticks) consumes capacity, because every tick claims a slot.
+     - **R2-08 follow-up:** a *soft* skip-write (slot ← (1−g)·slot + g·new) removes this collapse at no state cost. It reaches 1.00 at delays 16 and 32 on assoc2 and 0.998 on MC-03 (d = 32, delay 16). That beats delta (0.854) and matches unbounded attention, with a fixed 2 KB state. The learned gate stores 100 % of items and ≤ 0.3 % of idle ticks.
+     - The pre-registered favourite, a hard straight-through skip, instead collapsed to almost never writing (10–13 % of items).
+     - Caveats: the soft variant was the winner post hoc; it regresses at d = 48 for delays beyond training (≈ 0.2); 2 seeds.
    - **Delta matrices** degrade gracefully with load, resist correlation far better than Hebbian, and are delay-invariant (gated writes make idle ticks free). They saturate at ≈ 0.86 on delayed ambiguity.
    - **Hebbian and the tested hybrid** were weakest; the hybrid was also seed-unstable.
    - **A purely recurrent state** of the same size never left the GRU level (≈ 0.31) at any budget.
@@ -52,7 +55,10 @@ The round-1 "recurrence lesion" is now split into two separate effects:
 ## Recommended next steps
 
 1. Re-test findings 1, 2, 3 and 5 on confirm2 under a frozen protocol (n ≥ 5).
-2. Slot memory with a trainable skip-write, a straight-through or soft write gate (audit items B-02, B-03). This is the most likely fix for the slot delay collapse.
+2. **Done (R2-08):** the soft skip-write fixes the slot delay collapse; the straight-through variant does not. Next steps:
+   - confirm soft skip-write on confirm2 under a frozen protocol;
+   - explain the d = 48 out-of-range regression (attention mass on filler-blended slots);
+   - test skip-write slots in the R2-06 distributed pilot, where oracle slots stalled at 0.54.
 3. A delta column with a two-stage / conjunctive read, aimed at the read-side loss in finding 2.
 4. A harder local-learning benchmark, where gating is the bottleneck, before treating trace approximations as equivalent.
 5. R2-06: the oracle positive control is now solved for delta at 9000 steps. Re-train local and learned routing to the same budget before comparing routing schemes. Vary hop distance vs think ticks.

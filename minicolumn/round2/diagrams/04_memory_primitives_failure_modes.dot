@@ -24,7 +24,7 @@ digraph primitives {
         s_good [label="+ exact up to capacity (P ≤ 16: 0.91–1.00)\n+ key correlation ρ = 0.8: 0.91–0.94\n+ weakest-gate eviction vs distractors: 1.00", color="#3fb950"];
         s_bad [label="− P = 24 / 32: 0.66 / 0.53\n− EVERY tick claims a slot → delay eats capacity\n   delay 16: 0.25 (R2-02), d=32 MC-03: 0.32 (R2-04)\n− gated variant: hard g>0.5 gets no gradient → 0.32", color="#f85149"];
     }
-    fix [label="design implication: trainable SKIP-WRITE for slots\n(not yet run)", shape=note, color="#bc8cff", fillcolor="#1c1530"];
+    fix [label="R2-08 follow-up: SOFT skip-write fixes it\nassoc2 delay 16/32: 1.00 · MC-03 d32 delay 16: 0.998\n(hard straight-through skip failed: writes 10–13 % of items)\nsee 11_r2_08_skip_write", shape=note, color="#bc8cff", fillcolor="#1c1530"];
     s_bad -> fix [style=dashed, color="#bc8cff"];
     s_good -> s_bad [style=invis]; d_good -> d_bad [style=invis];
 }

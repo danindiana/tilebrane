@@ -17,6 +17,7 @@ digraph study_map {
     subgraph cluster_hw { label="HARDWARE  (e150, device 0, single process)"; style="rounded"; color="#d29922"; fontcolor="#d29922";
         R207 [label="R2-07  L1 memory primitive\nbounded softmax vs delta, matched bf16\nlatency · agreement · L1 capacity", color="#d29922", fillcolor="#2a2110"];
     }
+    R208 [label="R2-08  Slot skip-write follow-up\npre-registered H2-13a–d\nsoft skip fixes delay collapse; ST skip fails", color="#bc8cff", fillcolor="#1c1530"];
     NEXT [label="Next: confirm2 (7000–7099)\nfrozen protocol, n ≥ 5\n(untouched)", color="#bc8cff", fillcolor="#1c1530", style="filled,rounded,dashed"];
     R1 -> R201 [label="re-test claims", color="#3fb950"];
     R201 -> R202 [label="lesion split\nmotivates"];
@@ -25,5 +26,7 @@ digraph study_map {
     R1 -> R205 [label="P3 exact traces\n= reference"];
     R202 -> R206 [label="slots vs delta"];
     R202 -> R207 [label="CPU correct first", color="#d29922", fontcolor="#d29922"];
+    R204 -> R208 [label="slot delay collapse", color="#bc8cff", fontcolor="#bc8cff"];
+    R208 -> NEXT [style=dashed, color="#bc8cff"];
     {R203 R204 R205 R206} -> NEXT [style=dashed, color="#bc8cff"];
 }

@@ -121,3 +121,30 @@ def test_paired_signflip_exact():
     assert out["mean_diff"] == 1 and abs(out["p_signflip_two_sided"] - 2 / 32) < 1e-12
     out = paired([0.5, 0.4], [0.5, 0.4])
     assert out["p_signflip_two_sided"] == 1.0
+
+
+def test_skip_st_exact_forward_and_gradient_when_skipping():
+    from round2.r2.memory import SlotMemory
+    torch.manual_seed(0)
+    m = SlotMemory(4, 6, 5, policy="skip_st")
+    st = m.init(2)
+    k, v = torch.randn(2, 6), torch.randn(2, 5)
+    g = torch.tensor([0.9, 0.1], requires_grad=True)
+    st2 = m.write(st, k, v, g)
+    # episode 0 wrote exactly (unit key) into one slot; episode 1 skipped exactly
+    assert torch.allclose(st2["K"][0].norm(dim=-1).max(), torch.tensor(1.0), atol=1e-5)
+    assert torch.count_nonzero(st2["K"][1]) == 0 and torch.count_nonzero(st2["G"][1]) == 0
+    assert st2["ptr"].tolist() == [1, 0]
+    # straight-through: the skipped episode still sends gradient to its gate
+    st2["V"].sum().backward()
+    assert g.grad[1].abs() > 0 and g.grad[0].abs() > 0
+
+
+def test_skip_soft_blends_and_budget_unchanged():
+    from round2.r2.memory import SlotMemory
+    m = SlotMemory(4, 6, 5, policy="skip_soft")
+    st = m.init(1)
+    k, v = torch.randn(1, 6), torch.randn(1, 5)
+    st2 = m.write(st, k, v, torch.tensor([0.25]))
+    assert torch.allclose(st2["V"].abs().sum(), 0.25 * v.abs().sum(), atol=1e-6)
+    assert m.state_floats() == SlotMemory(4, 6, 5, policy="weakest").state_floats()

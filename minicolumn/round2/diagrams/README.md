@@ -17,6 +17,7 @@ Every number comes from the result files in `../results/`. Exploratory results (
 | `09_r2_06_collective_pilot` | the 8-column ring: who sees what, and the oracle edges | design |
 | `09b_r2_06_results` | routing results, the 3000-step failed positive control, the 9000-step oracle delta matching centralised, lesion / permutation controls | exploratory |
 | `10_r2_07_hardware_tick` | per-tick op chain on the e150, latency by op type (flat in d), bf16 agreement, measured usable L1 | single-device measurement |
+| `11_r2_08_skip_write` | the slot skip-write follow-up: the pre-registered hard straight-through skip collapses to never writing; the soft blend stores content, skips time, and fixes the delay collapse; the revised long-horizon frontier; open issues | exploratory, paired, pre-registered |
 
 To re-render all diagrams:
 
