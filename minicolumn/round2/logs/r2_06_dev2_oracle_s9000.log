@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "<workspace>/round2/experiments/r2_06_collective_pilot.py", line 119, in <module>
+    main()
+  File "<workspace>/round2/experiments/r2_06_collective_pilot.py", line 114, in main
+    save_json(R2 / "results" / f"r2_06_{a.family}_s{a.steps}" + ("_" + a.configs.replace(":", "-").replace(",", "_") if a.configs else "") + ".json", out)
+TypeError: unsupported operand type(s) for +: 'PosixPath' and 'str'

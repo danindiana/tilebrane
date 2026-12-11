@@ -1,0 +1,171 @@
+{
+ "experiment": "R2-06",
+ "seed_family": "dev2",
+ "seeds": [
+  5000,
+  5001
+ ],
+ "started_utc": "2026-12-11T04:13:10Z",
+ "git_commit": null,
+ "file_sha256": {
+  "experiments/mc01_atomic.py": "2e3cd1533d2bb08e00f1e8740673d4ba16bc12e28522e55507b07d823fe02e90",
+  "experiments/mc01b_bf16_tile.py": "f034408c00d58b1737bdade40619293e86c6f78d6f0ae4b1e5a94d7928b6787e",
+  "experiments/mc02_projections.py": "f3efe257b941053b75a306e0d7b16f1e69d3531ee53bdd950baaf662b8c0d742",
+  "experiments/mc03_ambiguity.py": "8e1ac29d409d8f254d7cb667ab609d4a21d556b583a5ebb393a2a94dbb1b8cc6",
+  "src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "src/learning/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "src/learning/traces.py": "2ccb1e663d3f65fd677412453cc377e17b06f002291f31a9b2391f424f0816b3",
+  "src/learning/train.py": "78567d227f6221c02975fa0afba0348bee699b2f3b95565dfff3122e7fd4e32a",
+  "src/memory/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "src/primitives/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "src/primitives/minicolumn.py": "85c96452ecb0092a55704ba39859c949277ab4624e3d2c136da36222933bd53a",
+  "src/provenance.py": "5e42ec8c7c0bf2d48df4808c7eace10c0df5a4142881964f09a0be311c1b7308",
+  "src/reference/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "src/reference/memory_ref.py": "e97c5fa925e9dfeae333fc0981243229ec5f039c12f386ae53591b822592ac3c",
+  "src/seeds.py": "b3ecbeaa65b31f06e4c756623b5705c9a148737c42fc24533da9078cc16ff7a9",
+  "src/tasks.py": "b8cd6521703f58dcc9f28136f1179949e12135a33d5e2c58301e3917ef9d7d3b",
+  "src/tenstorrent/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "src/tenstorrent/sram_budget.py": "f270526e1fa167777b9681f6bd6f1072da0550d43119ece964be47ca75679d37",
+  "src/topology/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "git_dirty": true,
+ "code_sha256": "258d68f70e6b2fd73b704f58cde5b96ae4c05c6977c07e214e8b423275dec461",
+ "python": "3.10.12",
+ "numpy": "1.26.4",
+ "torch": "2.2.1+cpu",
+ "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+ "device": "CPU (no accelerator used)",
+ "init_seeds": [
+  5050,
+  5051
+ ],
+ "base": {
+  "rows": 3,
+  "cols": 3,
+  "extra_load": 0,
+  "delay": 4,
+  "distractors": 0,
+  "corruption": 0.0,
+  "similarity": 0.0,
+  "K": 8,
+  "da": 12,
+  "db": 12,
+  "interface": "structured"
+ },
+ "space": {
+  "rows": [
+   2,
+   3
+  ],
+  "cols": [
+   2,
+   3
+  ],
+  "delay": [
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "extra_load": [
+   0,
+   2
+  ]
+ },
+ "layout": {
+  "N": 8,
+  "memory_holder": 4,
+  "clueA": 2,
+  "clueB": 6,
+  "port": 0,
+  "think_ticks": 8,
+  "oracle_edges": [
+   [
+    2,
+    4
+   ],
+   [
+    6,
+    4
+   ],
+   [
+    4,
+    0
+   ]
+  ]
+ },
+ "steps": 9000,
+ "eval_only": true,
+ "runs": [
+  {
+   "routing": "oracle",
+   "mem": "slots",
+   "seed": 5000,
+   "init_seed": 5050,
+   "n_params": 42848,
+   "state_floats_total": 2176,
+   "message_floats_per_tick": 48,
+   "curve": null,
+   "train_s": null,
+   "acc_base": 0.5634765625,
+   "acc_rows2cols2": 0.7724609375,
+   "acc_delay8_ood": 0.4033203125,
+   "acc_base_comm_lesion": 0.1181640625,
+   "acc_base_msg_permuted": 0.1259765625,
+   "ckpt_sha256": "fe183cc44667672068a7fbaf5726ea8a6ac99b983ff83b7eef3eaa7472cba3a6"
+  },
+  {
+   "routing": "oracle",
+   "mem": "slots",
+   "seed": 5001,
+   "init_seed": 5051,
+   "n_params": 42848,
+   "state_floats_total": 2176,
+   "message_floats_per_tick": 48,
+   "curve": null,
+   "train_s": null,
+   "acc_base": 0.505859375,
+   "acc_rows2cols2": 0.796875,
+   "acc_delay8_ood": 0.4033203125,
+   "acc_base_comm_lesion": 0.1337890625,
+   "acc_base_msg_permuted": 0.1220703125,
+   "ckpt_sha256": "b5e539ed32ccd0d0697855411f3ed30a55f0046cb0c02efd4e0a1a16d236fbfe"
+  },
+  {
+   "routing": "oracle",
+   "mem": "delta",
+   "seed": 5000,
+   "init_seed": 5050,
+   "n_params": 42848,
+   "state_floats_total": 2176,
+   "message_floats_per_tick": 48,
+   "curve": null,
+   "train_s": null,
+   "acc_base": 0.8310546875,
+   "acc_rows2cols2": 0.966796875,
+   "acc_delay8_ood": 0.80078125,
+   "acc_base_comm_lesion": 0.107421875,
+   "acc_base_msg_permuted": 0.130859375,
+   "ckpt_sha256": "f6c828f23f7f5f500c8460354bea74462212b423eb544f056faf787d066f1291"
+  },
+  {
+   "routing": "oracle",
+   "mem": "delta",
+   "seed": 5001,
+   "init_seed": 5051,
+   "n_params": 42848,
+   "state_floats_total": 2176,
+   "message_floats_per_tick": 48,
+   "curve": null,
+   "train_s": null,
+   "acc_base": 0.83984375,
+   "acc_rows2cols2": 0.9833984375,
+   "acc_delay8_ood": 0.8564453125,
+   "acc_base_comm_lesion": 0.1376953125,
+   "acc_base_msg_permuted": 0.1318359375,
+   "ckpt_sha256": "d7cbbaedf60eef7f5123cb970eeea8cf7740f90836998c193ab5f7dbff46cbe3"
+  }
+ ],
+ "wall_s": 1.3697190284729004
+}

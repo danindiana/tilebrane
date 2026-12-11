@@ -1,0 +1,24 @@
+{
+ "experiment": "R2-07 supplement: usable interleaved L1 vs buffer shape (e150, device 0, ttnn L1_MEMORY_CONFIG)",
+ "script": "/tmp scratch probe calling r2_07_hw_pilot.usable_l1(chunk_cols=32,1024,4096,8192); greedy fill until allocator OOM",
+ "bytes_allocated_before_failure": {
+  "chunk_1_tiles": 522240,
+  "chunk_32_tiles": 16711680,
+  "chunk_128_tiles": 66846720,
+  "chunk_256_tiles": 66584576
+ },
+ "allocator_error": "Out of Memory: Cannot allocate at an address below 524320",
+ "num_banks": 128,
+ "total_bytes_per_bank_reported": 948576,
+ "derived_usable_bytes_per_bank": 522240,
+ "view_after_dealloc_anomaly": {
+  "total_bytes_allocated_per_bank": 10240,
+  "total_bytes_free_per_bank": 50100576,
+  "note": "free_per_bank exceeds total_per_bank: MemoryView reporting artifact after failed allocations; not used"
+ },
+ "interpretation": [
+  "each interleaved buffer starts at bank 0; buffers smaller than 128 pages fill the low-index banks only",
+  "allocations are refused below address 524320, so ~522 KB/bank is usable, ~55% of the reported 948,576 B/bank",
+  "the main r2_07_hw_e150.json 'usable_l1' used 32-tile chunks and therefore under-reports (16.7 MB)"
+ ]
+}
