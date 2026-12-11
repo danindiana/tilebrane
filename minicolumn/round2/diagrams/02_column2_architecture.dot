@@ -1,0 +1,34 @@
+digraph column2 {
+    graph [bgcolor="#0d1117", fontname="Helvetica", fontcolor="#e6edf3", labelloc="t", fontsize=20, pad=0.4, nodesep=0.35, ranksep=0.55];
+    node  [fontname="Helvetica", fontcolor="#e6edf3", color="#30363d", style="filled,rounded", shape=box, penwidth=2, margin="0.25,0.18", fillcolor="#161b22", fontsize=12];
+    edge  [color="#8b949e", fontname="Helvetica", fontcolor="#adbac7", penwidth=1.6, arrowsize=0.9, fontsize=11];
+    graph [rankdir=LR, label="Column2 — one matched minicolumn; only the memory box changes between conditions (red = lesion points)"];
+    x [label="x_t\nsensory input", color="#3fb950", fillcolor="#12261a"];
+    subgraph cluster_proj { label="projections of z = [x_t ; h]"; style="rounded"; color="#58a6ff"; fontcolor="#58a6ff";
+        K [label="key k = W_K z"]; V [label="value v = W_V z"]; Q [label="query q = W_Q z"]; G [label="write gate\ng = σ(w_g·z)"];
+    }
+    subgraph cluster_mem { label="fast memory (persistent, d·d floats)"; style="rounded"; color="#39c5cf"; fontcolor="#39c5cf";
+        M [label="slots (FIFO / weakest / gated, soft or hard-NN)\nHebbian matrix · delta matrix\nhybrid (slots + delta)\nunbounded (reference, grows with T)", color="#39c5cf", fillcolor="#0d2e2e"];
+    }
+    R [label="read r_t", color="#39c5cf", fillcolor="#0d2e2e"];
+    subgraph cluster_h { label="working state h (d_h = 32, leaky)"; style="rounded"; color="#bc8cff"; fontcolor="#bc8cff";
+        pre [label="pre = C x + D r + A h", color="#bc8cff"];
+        h [label="h ← (1−a)·h + a·tanh(pre)", color="#bc8cff", fillcolor="#1c1530"];
+    }
+    O [label="readout W_O [h ; r]\n→ logits", color="#d29922", fillcolor="#2a2110"];
+    L1 [label="lesion: cross\nA·h = 0", shape=octagon, color="#f85149", fillcolor="#2b1214"];
+    L2 [label="lesion: leak\ndrop (1−a)h, keep A·h", shape=octagon, color="#f85149", fillcolor="#2b1214"];
+    L3 [label="lesion: retention\nh := 0 before every step", shape=octagon, color="#f85149", fillcolor="#2b1214"];
+    L4 [label="lesion: memory\nr = 0", shape=octagon, color="#f85149", fillcolor="#2b1214"];
+    CR [label="optional candidate register\n(slots only, R2-03 diagnostic)\nbias log(cand) on slot attention", color="#bc8cff", fillcolor="#1c1530", style="filled,rounded,dashed"];
+    x -> {K V Q G};
+    K -> M [label="write"]; V -> M; G -> M [label="scales / selects write", color="#d29922", fontcolor="#d29922"];
+    Q -> M [label="read"]; M -> R;
+    x -> pre; R -> pre; h -> pre [label="A·h", color="#bc8cff"]; pre -> h; h -> O; R -> O;
+    h -> K [style=dashed, label="z includes h"];
+    L1 -> pre [color="#f85149", style=dashed, arrowhead=tee];
+    L2 -> h [color="#f85149", style=dashed, arrowhead=tee];
+    L3 -> h [color="#f85149", style=dashed, arrowhead=tee];
+    L4 -> R [color="#f85149", style=dashed, arrowhead=tee];
+    CR -> M [style=dashed, color="#bc8cff"];
+}

@@ -1,0 +1,19 @@
+digraph p7 {
+    graph [bgcolor="#0d1117", fontname="Helvetica", fontcolor="#e6edf3", labelloc="t", fontsize=20, pad=0.4, nodesep=0.35, ranksep=0.55];
+    node  [fontname="Helvetica", fontcolor="#e6edf3", color="#30363d", style="filled,rounded", shape=box, penwidth=2, margin="0.25,0.18", fillcolor="#161b22", fontsize=12];
+    edge  [color="#8b949e", fontname="Helvetica", fontcolor="#adbac7", penwidth=1.6, arrowsize=0.9, fontsize=11];
+    graph [rankdir=LR, label="P7: sharpening a matrix-memory read cannot reproduce attention over keys (two stores, one matrix)"];
+    subgraph cluster_A { label="store A"; style="rounded"; color="#58a6ff"; fontcolor="#58a6ff";
+        a1 [label="(k, v)"]; a2 [label="(−k, −v)"]; }
+    subgraph cluster_B { label="store B"; style="rounded"; color="#3fb950"; fontcolor="#3fb950";
+        b1 [label="(k, 2v)"]; }
+    M [label="M = Σ vᵢ kᵢᵀ\n= 2 v kᵀ  for BOTH", color="#39c5cf", fillcolor="#0d2e2e", fontsize=14];
+    g [label="any g(M, q)\n(nonlinearity, normalisation,\niteration on M)\n→ ONE answer for both", color="#f85149", fillcolor="#2b1214"];
+    attA [label="attention on A, q = k\nsoftmax(β, −β)·(v, −v) = tanh(β)·v", color="#58a6ff", fillcolor="#13294d"];
+    attB [label="attention on B, q = k\n= 2v", color="#3fb950", fillcolor="#12261a"];
+    a1 -> M; a2 -> M; b1 -> M; M -> g;
+    a1 -> attA [style=dashed, color="#58a6ff"]; a2 -> attA [style=dashed, color="#58a6ff"]; b1 -> attB [style=dashed, color="#3fb950"];
+    attA -> attB [label="differ for every β", dir=both, color="#f85149", fontcolor="#f85149"];
+    con [shape=note, label="Consequence: per-item similarities kᵢᵀq are not recoverable from M.\nSharpening needs a different STORE (higher-order features, larger state)\nor a different WRITE (delta rule) — not a different read.\nSlots and matrices are distinct primitives, reported separately.", color="#bc8cff", fillcolor="#1c1530", fontsize=11];
+    g -> con [style=dashed, color="#bc8cff"];
+}

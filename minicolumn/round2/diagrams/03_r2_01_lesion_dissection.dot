@@ -1,0 +1,25 @@
+digraph lesions {
+    graph [bgcolor="#0d1117", fontname="Helvetica", fontcolor="#e6edf3", labelloc="t", fontsize=20, pad=0.4, nodesep=0.35, ranksep=0.55];
+    node  [fontname="Helvetica", fontcolor="#e6edf3", color="#30363d", style="filled,rounded", shape=box, penwidth=2, margin="0.25,0.18", fillcolor="#161b22", fontsize=12];
+    edge  [color="#8b949e", fontname="Helvetica", fontcolor="#adbac7", penwidth=1.6, arrowsize=0.9, fontsize=11];
+    graph [rankdir=TB, label="R2-01 (confirmatory, n = 5): the round-1 'recurrence' effect is temporal retention, not cross-unit mixing"];
+    intact [label="mc_delta intact\n0.856", color="#3fb950", fillcolor="#12261a", fontsize=14];
+    subgraph cluster_disp { label="DISPENSABLE: cross-unit recurrence"; style="rounded"; color="#3fb950"; fontcolor="#3fb950";
+        cross [label="test-time cross lesion (A·h = 0)\n0.831   drop 0.025 [0.019, 0.032]\nC6a ACCEPT", color="#3fb950"];
+        noA [label="trained with A ≡ 0\n0.852   diff −0.004 [−0.008, 0.000]\nC6c ACCEPT", color="#3fb950"];
+    }
+    subgraph cluster_ess { label="ESSENTIAL: keeping state across time"; style="rounded"; color="#f85149"; fontcolor="#f85149";
+        leak [label="leak lesion (drop carry-over, keep A·h)\n0.510   drop 0.346\n(reported, not tested)", color="#f0883e"];
+        ret [label="retention lesion (h := 0 each step)\n0.424   drop 0.432\nC6b ACCEPT", color="#f85149"];
+        mem [label="memory lesion (r = 0)\n0.185", color="#f85149"];
+    }
+    subgraph cluster_ref { label="references"; style="rounded,dashed"; color="#8b949e"; fontcolor="#8b949e";
+        clueB [label="clue-B-only (forgets clue A)\n0.415"]; gru [label="GRU  0.308"]; att [label="GRU + attention  0.9999\n(C4: attention ≥ minicolumn, +0.144)", color="#d29922"]; chance [label="chance 0.125"];
+    }
+    intact -> cross; intact -> noA; intact -> leak; intact -> ret; intact -> mem;
+    ret -> clueB [label="≈ (diff +0.009 [−0.011, 0.027])", color="#f85149", fontcolor="#f85149", style=dashed, dir=none];
+    mem -> chance [style=dashed, dir=none];
+    intact -> att [label="−0.144", color="#d29922", fontcolor="#d29922", style=dashed, dir=none];
+    intact -> gru [label="+0.548 (C3)", style=dashed, dir=none];
+    note [shape=note, label="Paired sign-flip p = 0.0625 = minimum attainable at n = 5\n(all seeds same sign); bootstrap 95% CIs shown", color="#8b949e", fontsize=11];
+}

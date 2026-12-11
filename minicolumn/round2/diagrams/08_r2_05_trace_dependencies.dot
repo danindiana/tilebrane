@@ -1,0 +1,21 @@
+digraph traces {
+    graph [bgcolor="#0d1117", fontname="Helvetica", fontcolor="#e6edf3", labelloc="t", fontsize=20, pad=0.4, nodesep=0.35, ranksep=0.55];
+    node  [fontname="Helvetica", fontcolor="#e6edf3", color="#30363d", style="filled,rounded", shape=box, penwidth=2, margin="0.25,0.18", fillcolor="#161b22", fontsize=12];
+    edge  [color="#8b949e", fontname="Helvetica", fontcolor="#adbac7", penwidth=1.6, arrowsize=0.9, fontsize=11];
+    graph [rankdir=LR, label="R2-05: forward-only traces for the memory-only column — what is exact, what is compressed, what it costs"];
+    loss [label="loss via bilinear read\nd_rᵀ M q", color="#d29922", fillcolor="#2a2110"];
+    subgraph cluster_exact { label="exact in EVERY mode (Hebbian)"; style="rounded"; color="#3fb950"; fontcolor="#3fb950";
+        WO [label="W_O, W_Q\nfinal M only · 0 floats"]; EV [label="W_V via E_V\nd_k·D floats"]; EK [label="W_K via E_K\nd_v·D floats"];
+    }
+    subgraph cluster_gate { label="write gate — the expensive dependency"; style="rounded"; color="#f0883e"; fontcolor="#f0883e";
+        EG [label="exact E_G  (d_v·d_k·(D+1))\n9472 floats · 10 bf16 tiles\nacc 0.990", color="#3fb950"];
+        mx [label="meanx  E_vk ⊗ mean x\n1314 floats · 2 tiles\ncos 0.52 · acc 0.986", color="#58a6ff"];
+        sk [label="sketch r=1  E_G Rᵀ (unbiased)\n1280 floats · 2 tiles\ncos 0.16 · acc 0.988", color="#58a6ff"];
+        ng [label="no_gate (frozen)\n1024 floats · 1 tile\nacc 0.906 (irr 8) / 0.802 (irr 16)", color="#f85149"];
+    }
+    subgraph cluster_delta { label="delta rule: exact needs d_v·d_k·(d_k·D) per W_K"; style="rounded,dashed"; color="#bc8cff"; fontcolor="#bc8cff";
+        da [label="approx: Hebbian-form traces with u = v − Mk\nignores (λI − η g k kᵀ) propagation\ncos W_K 0.70 · acc 0.986 vs BPTT 0.990", color="#bc8cff"];
+    }
+    loss -> WO; loss -> EV; loss -> EK; loss -> EG; EG -> mx [label="compress", style=dashed]; EG -> sk [style=dashed]; EG -> ng [label="drop", style=dashed, color="#f85149"];
+    caveat [shape=note, label="Gate fidelity barely matters here: low-cosine sketches still learn the gate.\nTask is near ceiling (0.99) → equivalence claims are weak.", color="#8b949e", fontsize=11];
+}

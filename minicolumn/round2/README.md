@@ -21,6 +21,7 @@ Round 2 imports round-1 code read-only and never writes into round-1 directories
 | `experiments/r2_0X_*.py` | one script per study (R2-01 … R2-07) |
 | `protocols/PROTOCOL-R2-01-REPRO.md` | frozen R2-01 protocol; hashes in `manifests/FROZEN-PROTOCOLS.json` |
 | `tools/r2_01_verdicts.py`, `tools/summarize_r2.py` | verdicts under the frozen thresholds; summary tables |
+| `diagrams/` | 11 dark Graphviz diagrams (.dot / .png / .svg) explaining the architecture, the findings, and the hardware tick |
 | `results/`, `checkpoints/`, `logs/`, `manifests/` | outputs (checkpoint sha256 values are recorded in the result files) |
 | `FORMAL-MODELS-R2.md`, `HYPOTHESES-R2.md`, `RESULTS-R2.md`, `AUDIT-R2.md`, `FINAL-REPORT-R2.md` | documents |
 

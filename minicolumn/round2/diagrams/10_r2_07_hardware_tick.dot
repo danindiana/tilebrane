@@ -1,0 +1,23 @@
+digraph hw {
+    graph [bgcolor="#0d1117", fontname="Helvetica", fontcolor="#e6edf3", labelloc="t", fontsize=20, pad=0.4, nodesep=0.35, ranksep=0.55];
+    node  [fontname="Helvetica", fontcolor="#e6edf3", color="#30363d", style="filled,rounded", shape=box, penwidth=2, margin="0.25,0.18", fillcolor="#161b22", fontsize=12];
+    edge  [color="#8b949e", fontname="Helvetica", fontcolor="#adbac7", penwidth=1.6, arrowsize=0.9, fontsize=11];
+    graph [rankdir=LR, label="R2-07 (e150, device 0): one 32-row tick is a chain of separately dispatched ops — latency set by op count and type, flat in d (not compute-bound)"];
+    subgraph cluster_dram { label="DRAM (pre-staged inputs, reads out)"; style="rounded"; color="#39c5cf"; fontcolor="#39c5cf";
+        in [label="K, V, Q, Kᵀ blocks\n(32 × d bf16)", color="#39c5cf", fillcolor="#0d2e2e"]; out [label="reads r\n(32 × d)", color="#39c5cf", fillcolor="#0d2e2e"];
+    }
+    subgraph cluster_delta { label="delta (state Mt, d×d, interleaved L1)"; style="rounded"; color="#58a6ff"; fontcolor="#58a6ff";
+        dr [label="read: Q·Mt\n1 op · 113–149 µs", color="#3fb950"];
+        du [label="update: K·Mt, V−·, Kᵀ·U,\nλ·Mt, η·, add  (6 ops)\n1332–1582 µs", color="#f85149"];
+    }
+    subgraph cluster_slots { label="slots (KsT d×n, Vs n×d, n = d/2)"; style="rounded"; color="#bc8cff"; fontcolor="#bc8cff";
+        sr [label="read: Q·KsT, ×β, softmax, ·Vs\n887–905 µs", color="#f0883e"];
+        sw [label="FIFO write: slice + concat\n150–730 µs", color="#3fb950"];
+    }
+    floor [label="reference: ONE synced 32×32 element-wise add\n290 µs median (p95 298)\n(a 1-matmul read tick is faster: 113–149 µs)", shape=note, color="#d29922", fillcolor="#2a2110"];
+    agree [label="numerical agreement vs fp32 (same block rule)\nslots ≤ 0.6 % · delta ≤ 1.5 %\nflat over 3000 ticks (no drift)\ntemp 31 → 35 °C", shape=note, color="#3fb950", fillcolor="#12261a"];
+    l1 [label="L1 reality: 128 banks × 948,576 B reported\nallocations refused below addr 524,320\n→ ≈ 522 KB/bank usable (≈ 55 %), 66.8 MB total\n1-tile buffers: only 0.52 MB total\n(≈ one bank's range — inferred: fills bank 0 first)", shape=note, color="#f85149", fillcolor="#2b1214"];
+    in -> dr -> out; in -> du; in -> sr -> out; in -> sw;
+    floor -> du [style=dashed, color="#d29922"]; floor -> sr [style=dashed, color="#d29922"];
+    caveat [shape=note, label="Interleaved L1 ≠ per-core residency · no fused kernels · 'sustained' = 5 s\nBlock-parallel delta (32 writes/tick) ≠ sequential CPU rule (P9)", color="#8b949e", fontsize=11];
+}

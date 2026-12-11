@@ -44,7 +44,7 @@ The round-1 "recurrence lesion" is now split into two separate effects:
    - Oracle-routed slot modules did not improve (0.54).
    - Learned content routing beat fixed local routing at 3000 steps with half the message traffic. Neither was re-trained longer, so that comparison is unconverged.
 7. **Hardware (e150).**
-   - A single small memory primitive is **host-dispatch-bound**: ≈ 290 µs per op, 1.0–1.7 ms per tick, flat from d = 64 to 256.
+   - A single small memory primitive is **overhead-bound, not compute-bound**: 1.0–1.7 ms per tick, flat from d = 64 to 256. Latency depends on op count and type: 113–149 µs for a single-matmul read tick, 290 µs for one synchronised element-wise add.
    - bf16 state agrees with fp32 to ≤ 1.5 % without drift over 3000 ticks.
    - Usable interleaved L1 is ≈ 522 KB per bank, about 55 % of the reported figure, and depends on buffer shape.
    - Throughput claims from theoretical core occupancy would be wrong by orders of magnitude at this granularity.

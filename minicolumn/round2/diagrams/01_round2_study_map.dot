@@ -1,0 +1,29 @@
+digraph study_map {
+    graph [bgcolor="#0d1117", fontname="Helvetica", fontcolor="#e6edf3", labelloc="t", fontsize=20, pad=0.4, nodesep=0.35, ranksep=0.55];
+    node  [fontname="Helvetica", fontcolor="#e6edf3", color="#30363d", style="filled,rounded", shape=box, penwidth=2, margin="0.25,0.18", fillcolor="#161b22", fontsize=12];
+    edge  [color="#8b949e", fontname="Helvetica", fontcolor="#adbac7", penwidth=1.6, arrowsize=0.9, fontsize=11];
+    graph [rankdir=LR, label="MINICOLUMN Round 2 — study map: what depends on what, and how strong the evidence is"];
+    R1 [label="Round 1 (preserved unchanged)\nMC-01 binding · MC-02 local learning\nMC-03 delayed ambiguity\n48 files, sha256-snapshotted", color="#8b949e", fillcolor="#161b22"];
+    subgraph cluster_conf { label="CONFIRMATORY  (frozen protocol, reserved seeds 3000–3004, n = 5)"; style="rounded"; color="#3fb950"; fontcolor="#3fb950";
+        R201 [label="R2-01  Reproduction\n8/8 claims ACCEPT\ncross-unit A dispensable (−0.025)\ntemporal retention essential (−0.43)", color="#3fb950", fillcolor="#12261a"];
+    }
+    subgraph cluster_exp { label="EXPLORATORY  (dev2 seeds 5000–5001, no thresholds)"; style="rounded,dashed"; color="#58a6ff"; fontcolor="#58a6ff";
+        R202 [label="R2-02  Memory representations\nslots · hard-NN · Hebbian · delta · hybrid\nmatched 1024 floats", color="#58a6ff", fillcolor="#13294d"];
+        R204 [label="R2-04  Matched-resource scaling\nd ∈ {16,24,32,48} × 8 primitives\nPareto: bytes · FLOPs · touched · train time", color="#58a6ff", fillcolor="#13294d"];
+        R203 [label="R2-03  Candidate preservation\nprobes on R2-04 d=32 checkpoints\n(+ untrained controls)", color="#58a6ff", fillcolor="#13294d"];
+        R205 [label="R2-05  Trace compression\nexact · no_gate · meanx · sketch-r\ndelta approx", color="#58a6ff", fillcolor="#13294d"];
+        R206 [label="R2-06  8-column collective pilot\nnone · oracle · local · learned · centralised", color="#58a6ff", fillcolor="#13294d"];
+    }
+    subgraph cluster_hw { label="HARDWARE  (e150, device 0, single process)"; style="rounded"; color="#d29922"; fontcolor="#d29922";
+        R207 [label="R2-07  L1 memory primitive\nbounded softmax vs delta, matched bf16\nlatency · agreement · L1 capacity", color="#d29922", fillcolor="#2a2110"];
+    }
+    NEXT [label="Next: confirm2 (7000–7099)\nfrozen protocol, n ≥ 5\n(untouched)", color="#bc8cff", fillcolor="#1c1530", style="filled,rounded,dashed"];
+    R1 -> R201 [label="re-test claims", color="#3fb950"];
+    R201 -> R202 [label="lesion split\nmotivates"];
+    R202 -> R204 [label="same primitives"];
+    R204 -> R203 [label="checkpoints", color="#39c5cf", fontcolor="#39c5cf"];
+    R1 -> R205 [label="P3 exact traces\n= reference"];
+    R202 -> R206 [label="slots vs delta"];
+    R202 -> R207 [label="CPU correct first", color="#d29922", fontcolor="#d29922"];
+    {R203 R204 R205 R206} -> NEXT [style=dashed, color="#bc8cff"];
+}

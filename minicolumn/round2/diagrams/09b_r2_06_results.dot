@@ -1,0 +1,25 @@
+digraph collective_results {
+    graph [bgcolor="#0d1117", fontname="Helvetica", fontcolor="#e6edf3", labelloc="t", fontsize=20, pad=0.4, nodesep=0.35, ranksep=0.55];
+    node  [fontname="Helvetica", fontcolor="#e6edf3", color="#30363d", style="filled,rounded", shape=box, penwidth=2, margin="0.25,0.18", fillcolor="#161b22", fontsize=12];
+    edge  [color="#8b949e", fontname="Helvetica", fontcolor="#adbac7", penwidth=1.6, arrowsize=0.9, fontsize=11];
+    graph [rankdir=LR, label="R2-06 results (exploratory, 2 seeds; matched total state 2176 floats; chance 0.125, forget-A 0.42)"];
+    none [label="no communication\n0.12 (chance by construction)", color="#8b949e"];
+    subgraph cluster_3k { label="3000 steps"; style="rounded"; color="#58a6ff"; fontcolor="#58a6ff";
+        o3 [label="oracle  slots 0.52 · delta 0.54 (0.30 / 0.77)\nPOSITIVE CONTROL NOT SOLVED", color="#f85149", fillcolor="#2b1214"];
+        lr [label="learned routing (128 floats/tick)\nslots 0.41 · delta 0.30"];
+        lc [label="local ring (256 floats/tick)\nslots 0.27 · delta 0.21"];
+    }
+    subgraph cluster_9k { label="9000 steps (oracle only, deviation 4)"; style="rounded"; color="#3fb950"; fontcolor="#3fb950";
+        o9d [label="oracle delta 0.836 (0.831 / 0.840)\ndelay 8 (ood) 0.83", color="#3fb950", fillcolor="#12261a"];
+        o9s [label="oracle slots 0.54 (no gain)", color="#f0883e"];
+    }
+    cen [label="centralised, same total state\ndelta 0.835 · slots 0.43\ndelay 8 (ood): delta 0.76", color="#d29922", fillcolor="#2a2110"];
+    les [label="ALL communicating variants:\ncomm lesion → 0.11–0.14\nmessage permutation → 0.12–0.15\n⇒ answers really travel in messages", shape=note, color="#bc8cff", fillcolor="#1c1530"];
+    none -> lc -> lr -> o3 [label=""];
+    o3 -> o9d [label="3× training", color="#3fb950", fontcolor="#3fb950"];
+    o3 -> o9s [color="#f0883e"];
+    o9d -> cen [label="≈", dir=none, style=dashed, color="#3fb950", fontcolor="#3fb950"];
+    o3 -> les [style=dashed, color="#bc8cff"];
+    caveat [shape=note, label="local / learned NOT retrained to 9000 steps →\nrouting comparison unconverged", color="#f0883e", fontsize=11];
+    lr -> caveat [style=dashed, color="#f0883e"];
+}

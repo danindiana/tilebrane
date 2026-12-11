@@ -66,7 +66,7 @@ Source files: `results/r2_07_hw_e150.json`, `results/r2_07_l1_fill_supplement.js
 
 Reference points:
 - An fp32 reference fed the **bf16-rounded inputs** has read error 0.0017–0.0027. The rest of the device error comes from bf16 arithmetic and bf16 state.
-- **Dispatch floor:** one synchronised 32×32 `add` takes 290 µs median (p95 298 µs).
+- **Reference op:** one synchronised 32×32 element-wise `add` takes 290 µs median (p95 298 µs).
 
 **Sustained run** (d = 256, 3000 ticks per primitive; about 5 s each, so short):
 - 250-tick window medians: delta 1713–1745 µs, slots 1582–1791 µs.
@@ -83,13 +83,13 @@ Reference points:
 - Live state per bank rose by 2 KiB (delta) or 4 KiB (slots) during runs; the idle baseline was 2048 B.
 
 **Findings.**
-1. **The primitive is dispatch-bound at these sizes.** Latency per tick is 1.0–1.7 ms and nearly flat in d (64 → 256, a 16× state increase). It roughly equals the number of ops per tick × the ~290 µs single-op floor:
-   - delta read is 1 op (113–149 µs);
-   - delta update is 6 ops;
-   - slots read is 3 ops including softmax (≈ 890 µs);
-   - slots write is 2–4 ops.
+1. **The primitive is overhead-bound at these sizes, not compute-bound.** Latency per tick is 1.0–1.7 ms and nearly flat in d (64 → 256, a 16× state increase). Latency is set by **how many ops a tick dispatches and of which type**:
+   - a delta read (1 matmul) takes 113–149 µs per tick;
+   - one synchronised 32×32 element-wise `add` takes 290 µs;
+   - the 6-op delta update (2 matmuls + 4 element-wise: subtract, 2 × scale, add) takes 1.33–1.58 ms;
+   - the 4-op slots read (matmul, scale, softmax, matmul) takes ≈ 0.89 ms.
 
-   The compute cost of the state is not visible. This directly contradicts any throughput estimate from theoretical core occupancy.
+   Per-op cost is *not* uniform: element-wise ops and softmax cost more than a small matmul here. The earlier draft summary "≈ ops × 290 µs" was corrected (deviation 6). Per-op costs were not isolated beyond these two reference points. The compute cost of the state is not visible. This directly contradicts any throughput estimate from theoretical core occupancy.
 2. **Read vs update cost has opposite profiles.**
    - Delta: cheap read, expensive update.
    - Slots: expensive read (softmax), cheap FIFO write.
@@ -302,3 +302,4 @@ How this result was obtained:
    - `--configs` was added to the script to run that subset. The checkpoints are suffixed `_s9000` so the 3000-step checkpoints (sha256 recorded) are not overwritten.
    - The results save failed (path `+` str bug, `logs/r2_06_dev2_oracle_s9000.log`). Results were recovered by `--eval_only` evaluation of the saved checkpoints, validated as exact on the 3000-step checkpoints. Training curves for this run are lost.
 5. **R2-03 instruments R2-04 checkpoints.** No separate R2-03 training was done, so R2-03 inherits R2-04's training mixture and seeds.
+6. **R2-07 interpretation corrected after publication of the first draft.** "Latency ≈ ops × 290 µs" contradicted the 113–149 µs single-matmul read tick. The text now states only what was measured: flat in d, dependent on op count and type. The claim that 1-tile buffers all land in bank 0 is an inference from 0.52 MB ≈ one bank's usable range; it was not observed directly.

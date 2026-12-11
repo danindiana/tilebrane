@@ -1,0 +1,15 @@
+digraph collective {
+    graph [bgcolor="#0d1117", fontname="Helvetica", fontcolor="#e6edf3", labelloc="t", fontsize=20, pad=0.4, nodesep=0.35, ranksep=0.55];
+    node  [fontname="Helvetica", fontcolor="#e6edf3", color="#30363d", style="filled,rounded", shape=box, penwidth=2, margin="0.25,0.18", fillcolor="#161b22", fontsize=12];
+    edge  [color="#8b949e", fontname="Helvetica", fontcolor="#adbac7", penwidth=1.6, arrowsize=0.9, fontsize=11];
+    graph [layout=neato, splines=true, overlap=false, label="R2-06: 8-column ring — no module alone can answer; messages one hop per tick, 8 think ticks", fontsize=18];
+    c0 [pos="0.00,3.20!", label="col 0\nDECISION PORT\n(no input)", color="#d29922", fillcolor="#2a2110"];
+    c1 [pos="2.26,2.26!", label="col 1"]; c3 [pos="2.26,-2.26!", label="col 3"]; c5 [pos="-2.26,-2.26!", label="col 5"]; c7 [pos="-2.26,2.26!", label="col 7"];
+    c2 [pos="3.20,0.00!", label="col 2\nclue A only", color="#3fb950", fillcolor="#12261a"];
+    c4 [pos="0.00,-3.20!", label="col 4\nwrite phase only\n(memory holder)", color="#39c5cf", fillcolor="#0d2e2e"];
+    c6 [pos="-3.20,-0.00!", label="col 6\nclue B only", color="#3fb950", fillcolor="#12261a"];
+    edge [dir=both, color="#30363d", arrowsize=0.5];
+    c0 -> c1 -> c2 -> c3 -> c4 -> c5 -> c6 -> c7 -> c0;
+    edge [dir=forward, constraint=false, penwidth=2.4, color="#d29922", fontcolor="#d29922", arrowsize=1];
+    c2 -> c4 [label="oracle"]; c6 -> c4 [label="oracle"]; c4 -> c0 [label="oracle"];
+}

@@ -18,7 +18,7 @@ Each item gives the threat, where it applies, its status, and what would resolve
 | B-09 | **Order and timing variants are out of distribution.** Models were trained A-then-B only, so the B-then-A collapse is generalisation failure, not an inability to represent the order. | R2-03 | **closed** (disclosed) |
 | B-10 | **R2-05 task near ceiling (0.99).** Learners are hard to separate; "equivalent" claims are weak. | R2-05 | **open** |
 | B-11 | **Sketch gate cosine is low (0.13–0.40), yet learning matched.** Possible explanation: the gate gradient is a small part of the loss landscape on this task. This does not generalise to tasks where gating is the bottleneck. | R2-05 | **open** |
-| B-12 | **Hardware latency is host-dispatch-bound.** One op is about 290 µs. Measured per-tick latency says nothing about fused or persistent kernels, and nothing about device-side compute cost. | R2-07 | **closed** (disclosed); fused kernel not attempted |
+| B-12 | **Hardware latency is host-dispatch-bound.** Per-op cost varies by type (single matmul tick 113–149 µs, element-wise add 290 µs). Measured per-tick latency says nothing about fused or persistent kernels, and nothing about device-side compute cost. | R2-07 | **closed** (disclosed); fused kernel not attempted |
 | B-13 | **Interleaved L1 ≠ per-core residency.** All R2-07 tensors are striped over 128 banks, so no single-core claim is made. | R2-07 | **closed** (disclosed) |
 | B-14 | **"Sustained" = 3000 ticks ≈ 5 s.** Not a thermal or long-run test: temperature rose only from 31 to 35 °C. | R2-07 | **open** |
 | B-15 | **R2-07 retrieval task is trivial** (queries are keys from the previous tick). The retrieval figures confirm numerical agreement only. | R2-07 | **closed** (disclosed) |

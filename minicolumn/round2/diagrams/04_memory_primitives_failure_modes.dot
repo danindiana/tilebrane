@@ -1,0 +1,30 @@
+digraph primitives {
+    graph [bgcolor="#0d1117", fontname="Helvetica", fontcolor="#e6edf3", labelloc="t", fontsize=20, pad=0.4, nodesep=0.35, ranksep=0.55];
+    node  [fontname="Helvetica", fontcolor="#e6edf3", color="#30363d", style="filled,rounded", shape=box, penwidth=2, margin="0.25,0.18", fillcolor="#161b22", fontsize=12];
+    edge  [color="#8b949e", fontname="Helvetica", fontcolor="#adbac7", penwidth=1.6, arrowsize=0.9, fontsize=11];
+    graph [rankdir=LR, label="R2-02/R2-04 (exploratory, 2 seeds): each bounded primitive fails differently — no single winner"];
+    node [width=3.2];
+    subgraph cluster_unb { label="unbounded attention (reference, not budget-matched)"; style="rounded,dashed"; color="#d29922"; fontcolor="#d29922";
+        u [label="≥ 0.93 everywhere, 1.00 at long delays\nstate grows with T (896 → 3840 B at d = 16)", color="#d29922"];
+    }
+    subgraph cluster_rec { label="recurrent state only (S = d² floats)"; style="rounded"; color="#8b949e"; fontcolor="#8b949e";
+        r_bad [label="− GRU level 0.29–0.32 at EVERY budget", color="#f85149"];
+    }
+    subgraph cluster_hyb { label="hybrid (8 slots + 16×32 delta)"; style="rounded"; color="#d29922"; fontcolor="#d29922";
+        y_bad [label="± assoc2 ≈ delta\n− MC-03 seed-unstable (0.52 vs 0.78 at d = 24)", color="#f0883e"];
+    }
+    subgraph cluster_heb { label="Hebbian matrix"; style="rounded"; color="#bc8cff"; fontcolor="#bc8cff";
+        h_bad [label="− ρ = 0.8: 0.54 (interference)\n− MC-03 stuck at clue-B-only level 0.45–0.50", color="#f85149"];
+    }
+    subgraph cluster_delta { label="delta-rule matrix (32×32)"; style="rounded"; color="#39c5cf"; fontcolor="#39c5cf";
+        d_good [label="+ graceful load: 0.93 / 0.84 / 0.74 (P 16/24/32)\n+ ρ = 0.8: 0.83 (error-correcting write)\n+ delay-invariant (gate ≈ 0 on idle ticks)", color="#3fb950"];
+        d_bad [label="− MC-03 ceiling ≈ 0.86 at d ≥ 32\n   (information lost at the READ — see R2-03)", color="#f85149"];
+    }
+    subgraph cluster_slots { label="bounded softmax slots (16 slots = 1024 floats)"; style="rounded"; color="#58a6ff"; fontcolor="#58a6ff";
+        s_good [label="+ exact up to capacity (P ≤ 16: 0.91–1.00)\n+ key correlation ρ = 0.8: 0.91–0.94\n+ weakest-gate eviction vs distractors: 1.00", color="#3fb950"];
+        s_bad [label="− P = 24 / 32: 0.66 / 0.53\n− EVERY tick claims a slot → delay eats capacity\n   delay 16: 0.25 (R2-02), d=32 MC-03: 0.32 (R2-04)\n− gated variant: hard g>0.5 gets no gradient → 0.32", color="#f85149"];
+    }
+    fix [label="design implication: trainable SKIP-WRITE for slots\n(not yet run)", shape=note, color="#bc8cff", fillcolor="#1c1530"];
+    s_bad -> fix [style=dashed, color="#bc8cff"];
+    s_good -> s_bad [style=invis]; d_good -> d_bad [style=invis];
+}

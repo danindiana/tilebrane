@@ -1,0 +1,26 @@
+digraph r203 {
+    graph [bgcolor="#0d1117", fontname="Helvetica", fontcolor="#e6edf3", labelloc="t", fontsize=20, pad=0.4, nodesep=0.35, ranksep=0.55];
+    node  [fontname="Helvetica", fontcolor="#e6edf3", color="#30363d", style="filled,rounded", shape=box, penwidth=2, margin="0.25,0.18", fillcolor="#161b22", fontsize=12];
+    edge  [color="#8b949e", fontname="Helvetica", fontcolor="#adbac7", penwidth=1.6, arrowsize=0.9, fontsize=11];
+    graph [rankdir=LR, label="R2-03 (exploratory, d = 32): where the answer is lost, and two routes that keep it"];
+    items [label="write phase\nitems [a | b | label]", color="#3fb950", fillcolor="#12261a"];
+    A [label="clue A\n(selects row)", color="#3fb950", fillcolor="#12261a"];
+    delay [label="delay ticks", color="#8b949e"];
+    B [label="clue B\n(selects column)", color="#3fb950", fillcolor="#12261a"];
+    subgraph cluster_delta { label="delta column (0.85)"; style="rounded"; color="#39c5cf"; fontcolor="#39c5cf";
+        dW [label="memory: target item intact\nwrite fidelity 0.999 (loss 0.00)", color="#3fb950"];
+        dC [label="candidate set decodable\nJaccard 0.91 (h) / 0.95 (h+mem)\nchance 0.24, untrained 0.40"];
+        dR [label="single clue-B read → label 0.86\nLOSS AT READ 0.14", color="#f85149", fillcolor="#2b1214"];
+    }
+    subgraph cluster_heb { label="Hebbian (0.51) / hybrid (0.46)"; style="rounded"; color="#bc8cff"; fontcolor="#bc8cff";
+        hW [label="write loss 0.32 / 0.29\n(interference)", color="#f85149"]; hR [label="read loss 0.19 / 0.25", color="#f85149"];
+    }
+    subgraph cluster_routes { label="routes that work"; style="rounded"; color="#d29922"; fontcolor="#d29922";
+        cand [label="explicit candidate register (slots_cand)\nJaccard 0.999 → accuracy 1.00\nonly model invariant to B-before-A (1.00)\nfails if A precedes items (0.44)", color="#d29922", fillcolor="#2a2110"];
+        conj [label="conjunctive read (unbounded attention)\nkeeps clue A in h (0.99), NO candidate set\n(Jaccard 0.41 ≈ untrained) → accuracy 0.99", color="#d29922", fillcolor="#2a2110"];
+    }
+    ctrl [shape=note, label="Probe control: untrained nets decode clue A at t_A BETTER (0.90–0.96)\nthan trained (0.63–0.84). Training adds PERSISTENCE to t_B−1\n(slots 0.97 vs 0.66 untrained).", color="#8b949e", fontsize=11];
+    items -> dW; A -> dC; delay -> dC [style=dashed]; dW -> dR; dC -> dR; B -> dR;
+    items -> hW -> hR;
+    A -> cand [color="#d29922"]; A -> conj [color="#d29922"]; B -> conj [color="#d29922"];
+}
