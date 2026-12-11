@@ -1,0 +1,16 @@
+=== Frozen TILEBRANE-CMS-v0.1.0 Benchmark Summary Log ===
+Stage A elapsed_s=300.92 seeds=[201, 202, 203]
+Stage D confirmation elapsed_s=518.26 seeds=[301, 302, 303]
+  Chance                 T1=0.2500 T2=0.2717 T3=0.1983 T4=0.2617 T5=0.2633 T6B=0.2150 T6RetA=0.2383
+  LinearRidge            T1=1.0000 T2=1.0000 T3=0.2717 T4=0.5150 T5=1.0000 T6B=1.0000 T6RetA=0.0000
+  MLP_2Layer             T1=1.0000 T2=1.0000 T3=0.2233 T4=1.0000 T5=1.0000 T6B=1.0000 T6RetA=0.0000
+  Hilbertbrane_Mini      T1=0.2467 T2=0.2600 T3=0.2383 T4=0.2617 T5=0.2367 T6B=0.2333 T6RetA=0.3133
+  BPTT_GRU               T1=1.0000 T2=1.0000 T3=0.2517 T4=1.0000 T5=1.0000 T6B=0.9967 T6RetA=0.0000
+  BPTT_GRU_EWC           T1=1.0000 T2=1.0000 T3=0.2517 T4=1.0000 T5=1.0000 T6B=0.9967 T6RetA=0.0000
+  EProp_ALIF             T1=1.0000 T2=0.5583 T3=0.2533 T4=1.0000 T5=1.0000 T6B=1.0000 T6RetA=0.0000
+  Tilebrane_CMS          T1=1.0000 T2=1.0000 T3=0.8683 T4=1.0000 T5=1.0000 T6B=1.0000 T6RetA=1.0000
+  Tilebrane_no_Hopfield  T1=1.0000 T2=1.0000 T3=0.2433 T4=1.0000 T5=1.0000 T6B=1.0000 T6RetA=1.0000
+  Tilebrane_no_XdG       T1=1.0000 T2=1.0000 T3=0.8683 T4=1.0000 T5=1.0000 T6B=0.7133 T6RetA=0.3383
+  Tilebrane_no_Cons      T1=1.0000 T2=1.0000 T3=0.8683 T4=1.0000 T5=1.0000 T6B=1.0000 T6RetA=1.0000
+  Tilebrane_no_MultiTS   T1=1.0000 T2=0.5067 T3=0.9767 T4=1.0000 T5=1.0000 T6B=1.0000 T6RetA=1.0000
+Stage E elapsed_s=38.23 aborted=None telemetry={'e150': {'samples': 148, 'peak_temp_c': 35.46, 'avg_power_w': 46.7, 'peak_power_w': 52.0, 'avg_aiclk_mhz': 1202.0}, 'e75': {'samples': 148, 'peak_temp_c': 43.71, 'avg_power_w': 28.83, 'peak_power_w': 35.0, 'avg_aiclk_mhz': 1000.0}}

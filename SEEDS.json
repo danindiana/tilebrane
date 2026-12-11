@@ -1,0 +1,18 @@
+{
+  "release": "TILEBRANE-CMS-v0.1.0",
+  "frozen_date": "2026-12-10",
+  "source_git_commit": "f6d5736",
+  "splits": {
+    "development": [101, 102, 103],
+    "validation": [201, 202, 203],
+    "confirmation": [301, 302, 303]
+  },
+  "usage_audit": {
+    "tests/test_suite.py": [101, 301],
+    "src/run_stage_a_discriminating.py": [201, 202, 203],
+    "src/run_stage_d_benchmark.py --split validation": [201, 202, 203],
+    "src/run_stage_d_benchmark.py --split confirmation": [301, 302, 303],
+    "src/run_stage_e_grayskull.py": [301, 42, 7]
+  },
+  "hygiene_note": "Seed 301 was used in tests/test_suite.py::test_seed_isolation (input tensor inequality only) and in Stage E (E2, E4) prior to Stage D confirmation. No hyperparameters were tuned after observing seed 301, and seeds 302 and 303 were untouched prior to Stage D confirmation. See ADVERSARIAL-AUDIT.md (ADV-07)."
+}

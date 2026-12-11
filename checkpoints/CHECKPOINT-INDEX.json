@@ -1,0 +1,49 @@
+{
+  "seed": 301,
+  "checkpoints": {
+    "tilebrane_cms_T1_seed301.pt": {
+      "task": "T1",
+      "test_acc": 1.0
+    },
+    "tilebrane_cms_T2_seed301.pt": {
+      "task": "T2",
+      "test_acc": 1.0
+    },
+    "tilebrane_cms_T3_seed301.pt": {
+      "task": "T3",
+      "test_acc": 0.76
+    },
+    "tilebrane_cms_T4_seed301.pt": {
+      "task": "T4",
+      "test_acc": 1.0
+    },
+    "tilebrane_cms_T5_seed301.pt": {
+      "task": "T5",
+      "acc_pre_A": 1.0,
+      "acc_post_B": 1.0
+    },
+    "tilebrane_cms_T6_seed301.pt": {
+      "task": "T6",
+      "acc_A_before": 1.0,
+      "acc_B": 1.0,
+      "acc_A_retention": 1.0
+    },
+    "bptt_gru_T1_seed301.pt": {
+      "task": "T1",
+      "test_acc": 1.0
+    },
+    "bptt_gru_ewc_T6_seed301.pt": {
+      "task": "T6",
+      "acc_B": 1.0,
+      "acc_A_retention": 0.0
+    },
+    "eprop_alif_T1_seed301.pt": {
+      "task": "T1",
+      "test_acc": 1.0
+    },
+    "hilbertbrane_mini_T1_seed301.npz": {
+      "task": "T1",
+      "test_acc": 0.275
+    }
+  }
+}

@@ -1,0 +1,1764 @@
+{
+  "seeds": [
+    201,
+    202,
+    203
+  ],
+  "D-H01": {
+    "none": {
+      "motor_action_acc": {
+        "mean": 0.275,
+        "std": 0.0216,
+        "min": 0.245,
+        "max": 0.295,
+        "per_seed": [
+          0.245,
+          0.285,
+          0.295
+        ]
+      },
+      "interior_linear_acc": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "shuffled_3f": {
+      "motor_action_acc": {
+        "mean": 0.275,
+        "std": 0.0216,
+        "min": 0.245,
+        "max": 0.295,
+        "per_seed": [
+          0.245,
+          0.285,
+          0.295
+        ]
+      },
+      "interior_linear_acc": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "three_factor": {
+      "motor_action_acc": {
+        "mean": 0.285,
+        "std": 0.0612,
+        "min": 0.21,
+        "max": 0.36,
+        "per_seed": [
+          0.21,
+          0.285,
+          0.36
+        ]
+      },
+      "interior_linear_acc": {
+        "mean": 0.9967,
+        "std": 0.0024,
+        "min": 0.995,
+        "max": 1.0,
+        "per_seed": [
+          0.995,
+          0.995,
+          1.0
+        ]
+      }
+    },
+    "motor_delta": {
+      "motor_action_acc": {
+        "mean": 0.8383,
+        "std": 0.0965,
+        "min": 0.705,
+        "max": 0.93,
+        "per_seed": [
+          0.88,
+          0.705,
+          0.93
+        ]
+      },
+      "interior_linear_acc": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "dfa": {
+      "motor_action_acc": {
+        "mean": 0.875,
+        "std": 0.0442,
+        "min": 0.83,
+        "max": 0.935,
+        "per_seed": [
+          0.86,
+          0.83,
+          0.935
+        ]
+      },
+      "interior_linear_acc": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  },
+  "D-H02": {
+    "3": {
+      "interior_linear_acc": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "fixed_motor_action_acc": {
+        "mean": 0.2683,
+        "std": 0.0287,
+        "min": 0.235,
+        "max": 0.305,
+        "per_seed": [
+          0.235,
+          0.265,
+          0.305
+        ]
+      },
+      "fixed_motor_linear_decode_acc": {
+        "mean": 0.745,
+        "std": 0.0187,
+        "min": 0.72,
+        "max": 0.765,
+        "per_seed": [
+          0.75,
+          0.72,
+          0.765
+        ]
+      },
+      "trained_motor_delta_acc": {
+        "mean": 0.3817,
+        "std": 0.0487,
+        "min": 0.315,
+        "max": 0.43,
+        "per_seed": [
+          0.315,
+          0.4,
+          0.43
+        ]
+      }
+    },
+    "6": {
+      "interior_linear_acc": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "fixed_motor_action_acc": {
+        "mean": 0.265,
+        "std": 0.0612,
+        "min": 0.19,
+        "max": 0.34,
+        "per_seed": [
+          0.19,
+          0.265,
+          0.34
+        ]
+      },
+      "fixed_motor_linear_decode_acc": {
+        "mean": 0.745,
+        "std": 0.0561,
+        "min": 0.685,
+        "max": 0.82,
+        "per_seed": [
+          0.73,
+          0.685,
+          0.82
+        ]
+      },
+      "trained_motor_delta_acc": {
+        "mean": 0.42,
+        "std": 0.0389,
+        "min": 0.365,
+        "max": 0.45,
+        "per_seed": [
+          0.445,
+          0.365,
+          0.45
+        ]
+      }
+    },
+    "9": {
+      "interior_linear_acc": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "fixed_motor_action_acc": {
+        "mean": 0.3317,
+        "std": 0.092,
+        "min": 0.215,
+        "max": 0.44,
+        "per_seed": [
+          0.215,
+          0.34,
+          0.44
+        ]
+      },
+      "fixed_motor_linear_decode_acc": {
+        "mean": 0.645,
+        "std": 0.0041,
+        "min": 0.64,
+        "max": 0.65,
+        "per_seed": [
+          0.645,
+          0.65,
+          0.64
+        ]
+      },
+      "trained_motor_delta_acc": {
+        "mean": 0.5533,
+        "std": 0.1298,
+        "min": 0.44,
+        "max": 0.735,
+        "per_seed": [
+          0.485,
+          0.44,
+          0.735
+        ]
+      }
+    },
+    "32": {
+      "interior_linear_acc": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "fixed_motor_action_acc": {
+        "mean": 0.275,
+        "std": 0.0216,
+        "min": 0.245,
+        "max": 0.295,
+        "per_seed": [
+          0.245,
+          0.285,
+          0.295
+        ]
+      },
+      "fixed_motor_linear_decode_acc": {
+        "mean": 0.2533,
+        "std": 0.0272,
+        "min": 0.225,
+        "max": 0.29,
+        "per_seed": [
+          0.245,
+          0.225,
+          0.29
+        ]
+      },
+      "trained_motor_delta_acc": {
+        "mean": 0.8533,
+        "std": 0.066,
+        "min": 0.76,
+        "max": 0.9,
+        "per_seed": [
+          0.9,
+          0.76,
+          0.9
+        ]
+      }
+    },
+    "128": {
+      "interior_linear_acc": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "fixed_motor_action_acc": {
+        "mean": 0.275,
+        "std": 0.0216,
+        "min": 0.245,
+        "max": 0.295,
+        "per_seed": [
+          0.245,
+          0.285,
+          0.295
+        ]
+      },
+      "fixed_motor_linear_decode_acc": {
+        "mean": 0.2533,
+        "std": 0.0272,
+        "min": 0.225,
+        "max": 0.29,
+        "per_seed": [
+          0.245,
+          0.225,
+          0.29
+        ]
+      },
+      "trained_motor_delta_acc": {
+        "mean": 0.9683,
+        "std": 0.0062,
+        "min": 0.96,
+        "max": 0.975,
+        "per_seed": [
+          0.97,
+          0.96,
+          0.975
+        ]
+      }
+    },
+    "384": {
+      "interior_linear_acc": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "fixed_motor_action_acc": {
+        "mean": 0.275,
+        "std": 0.0216,
+        "min": 0.245,
+        "max": 0.295,
+        "per_seed": [
+          0.245,
+          0.285,
+          0.295
+        ]
+      },
+      "fixed_motor_linear_decode_acc": {
+        "mean": 0.2533,
+        "std": 0.0272,
+        "min": 0.225,
+        "max": 0.29,
+        "per_seed": [
+          0.245,
+          0.225,
+          0.29
+        ]
+      },
+      "trained_motor_delta_acc": {
+        "mean": 0.9883,
+        "std": 0.0024,
+        "min": 0.985,
+        "max": 0.99,
+        "per_seed": [
+          0.99,
+          0.985,
+          0.99
+        ]
+      }
+    }
+  },
+  "D-H03": {
+    "fp32": {
+      "0.0001": {
+        "motor_action_acc": {
+          "mean": 0.2767,
+          "std": 0.0225,
+          "min": 0.245,
+          "max": 0.295,
+          "per_seed": [
+            0.245,
+            0.29,
+            0.295
+          ]
+        },
+        "dead_zone_frac": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "0.0005": {
+        "motor_action_acc": {
+          "mean": 0.2783,
+          "std": 0.0236,
+          "min": 0.245,
+          "max": 0.295,
+          "per_seed": [
+            0.245,
+            0.295,
+            0.295
+          ]
+        },
+        "dead_zone_frac": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "0.002": {
+        "motor_action_acc": {
+          "mean": 0.35,
+          "std": 0.0707,
+          "min": 0.3,
+          "max": 0.45,
+          "per_seed": [
+            0.45,
+            0.3,
+            0.3
+          ]
+        },
+        "dead_zone_frac": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "0.01": {
+        "motor_action_acc": {
+          "mean": 0.8733,
+          "std": 0.0742,
+          "min": 0.8,
+          "max": 0.975,
+          "per_seed": [
+            0.8,
+            0.845,
+            0.975
+          ]
+        },
+        "dead_zone_frac": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "0.05": {
+        "motor_action_acc": {
+          "mean": 0.94,
+          "std": 0.0356,
+          "min": 0.89,
+          "max": 0.97,
+          "per_seed": [
+            0.96,
+            0.89,
+            0.97
+          ]
+        },
+        "dead_zone_frac": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "bf16": {
+      "0.0001": {
+        "motor_action_acc": {
+          "mean": 0.2733,
+          "std": 0.0209,
+          "min": 0.245,
+          "max": 0.295,
+          "per_seed": [
+            0.245,
+            0.28,
+            0.295
+          ]
+        },
+        "dead_zone_frac": {
+          "mean": 0.9983,
+          "std": 0.0002,
+          "min": 0.9981,
+          "max": 0.9985,
+          "per_seed": [
+            0.9985,
+            0.9982,
+            0.9981
+          ]
+        }
+      },
+      "0.0005": {
+        "motor_action_acc": {
+          "mean": 0.3,
+          "std": 0.0227,
+          "min": 0.275,
+          "max": 0.33,
+          "per_seed": [
+            0.275,
+            0.33,
+            0.295
+          ]
+        },
+        "dead_zone_frac": {
+          "mean": 0.7246,
+          "std": 0.0186,
+          "min": 0.7059,
+          "max": 0.7499,
+          "per_seed": [
+            0.7499,
+            0.7059,
+            0.7181
+          ]
+        }
+      },
+      "0.002": {
+        "motor_action_acc": {
+          "mean": 0.3267,
+          "std": 0.0309,
+          "min": 0.3,
+          "max": 0.37,
+          "per_seed": [
+            0.37,
+            0.31,
+            0.3
+          ]
+        },
+        "dead_zone_frac": {
+          "mean": 0.0281,
+          "std": 0.0041,
+          "min": 0.0238,
+          "max": 0.0337,
+          "per_seed": [
+            0.0337,
+            0.0238,
+            0.0269
+          ]
+        }
+      },
+      "0.01": {
+        "motor_action_acc": {
+          "mean": 0.895,
+          "std": 0.0589,
+          "min": 0.835,
+          "max": 0.975,
+          "per_seed": [
+            0.875,
+            0.835,
+            0.975
+          ]
+        },
+        "dead_zone_frac": {
+          "mean": 0.0108,
+          "std": 0.0041,
+          "min": 0.006,
+          "max": 0.0159,
+          "per_seed": [
+            0.0159,
+            0.006,
+            0.0105
+          ]
+        }
+      },
+      "0.05": {
+        "motor_action_acc": {
+          "mean": 0.9367,
+          "std": 0.0379,
+          "min": 0.885,
+          "max": 0.975,
+          "per_seed": [
+            0.95,
+            0.885,
+            0.975
+          ]
+        },
+        "dead_zone_frac": {
+          "mean": 0.0188,
+          "std": 0.0063,
+          "min": 0.0105,
+          "max": 0.0258,
+          "per_seed": [
+            0.0258,
+            0.0105,
+            0.0201
+          ]
+        }
+      }
+    },
+    "q12_det": {
+      "0.0001": {
+        "motor_action_acc": {
+          "mean": 0.275,
+          "std": 0.0216,
+          "min": 0.245,
+          "max": 0.295,
+          "per_seed": [
+            0.245,
+            0.285,
+            0.295
+          ]
+        },
+        "dead_zone_frac": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "0.0005": {
+        "motor_action_acc": {
+          "mean": 0.3183,
+          "std": 0.0225,
+          "min": 0.3,
+          "max": 0.35,
+          "per_seed": [
+            0.3,
+            0.35,
+            0.305
+          ]
+        },
+        "dead_zone_frac": {
+          "mean": 0.8771,
+          "std": 0.0089,
+          "min": 0.8651,
+          "max": 0.8865,
+          "per_seed": [
+            0.8865,
+            0.8651,
+            0.8798
+          ]
+        }
+      },
+      "0.002": {
+        "motor_action_acc": {
+          "mean": 0.305,
+          "std": 0.0082,
+          "min": 0.295,
+          "max": 0.315,
+          "per_seed": [
+            0.305,
+            0.315,
+            0.295
+          ]
+        },
+        "dead_zone_frac": {
+          "mean": 0.0019,
+          "std": 0.0022,
+          "min": 0.0,
+          "max": 0.005,
+          "per_seed": [
+            0.0005,
+            0.005,
+            0.0
+          ]
+        }
+      },
+      "0.01": {
+        "motor_action_acc": {
+          "mean": 0.8683,
+          "std": 0.0764,
+          "min": 0.8,
+          "max": 0.975,
+          "per_seed": [
+            0.8,
+            0.83,
+            0.975
+          ]
+        },
+        "dead_zone_frac": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "0.05": {
+        "motor_action_acc": {
+          "mean": 0.94,
+          "std": 0.0356,
+          "min": 0.89,
+          "max": 0.97,
+          "per_seed": [
+            0.96,
+            0.89,
+            0.97
+          ]
+        },
+        "dead_zone_frac": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "q12_sr": {
+      "0.0001": {
+        "motor_action_acc": {
+          "mean": 0.2767,
+          "std": 0.0225,
+          "min": 0.245,
+          "max": 0.295,
+          "per_seed": [
+            0.245,
+            0.29,
+            0.295
+          ]
+        },
+        "dead_zone_frac": {
+          "mean": 0.9389,
+          "std": 0.0022,
+          "min": 0.9359,
+          "max": 0.9411,
+          "per_seed": [
+            0.9411,
+            0.9359,
+            0.9396
+          ]
+        }
+      },
+      "0.0005": {
+        "motor_action_acc": {
+          "mean": 0.275,
+          "std": 0.0216,
+          "min": 0.245,
+          "max": 0.295,
+          "per_seed": [
+            0.245,
+            0.285,
+            0.295
+          ]
+        },
+        "dead_zone_frac": {
+          "mean": 0.7013,
+          "std": 0.01,
+          "min": 0.688,
+          "max": 0.712,
+          "per_seed": [
+            0.712,
+            0.688,
+            0.7041
+          ]
+        }
+      },
+      "0.002": {
+        "motor_action_acc": {
+          "mean": 0.3433,
+          "std": 0.0759,
+          "min": 0.28,
+          "max": 0.45,
+          "per_seed": [
+            0.45,
+            0.28,
+            0.3
+          ]
+        },
+        "dead_zone_frac": {
+          "mean": 0.2049,
+          "std": 0.0132,
+          "min": 0.1873,
+          "max": 0.2188,
+          "per_seed": [
+            0.2188,
+            0.1873,
+            0.2087
+          ]
+        }
+      },
+      "0.01": {
+        "motor_action_acc": {
+          "mean": 0.8817,
+          "std": 0.0551,
+          "min": 0.815,
+          "max": 0.95,
+          "per_seed": [
+            0.88,
+            0.815,
+            0.95
+          ]
+        },
+        "dead_zone_frac": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "0.05": {
+        "motor_action_acc": {
+          "mean": 0.9433,
+          "std": 0.0347,
+          "min": 0.895,
+          "max": 0.975,
+          "per_seed": [
+            0.96,
+            0.895,
+            0.975
+          ]
+        },
+        "dead_zone_frac": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    }
+  },
+  "D-H04": {
+    "hilbertbrane_leak_sweep": {
+      "0.7": {
+        "0": {
+          "mean": 0.9956,
+          "std": 0.0031,
+          "min": 0.9933,
+          "max": 1.0,
+          "per_seed": [
+            0.9933,
+            0.9933,
+            1.0
+          ]
+        },
+        "4": {
+          "mean": 0.9978,
+          "std": 0.0031,
+          "min": 0.9933,
+          "max": 1.0,
+          "per_seed": [
+            0.9933,
+            1.0,
+            1.0
+          ]
+        },
+        "8": {
+          "mean": 0.96,
+          "std": 0.0144,
+          "min": 0.9467,
+          "max": 0.98,
+          "per_seed": [
+            0.9533,
+            0.9467,
+            0.98
+          ]
+        },
+        "16": {
+          "mean": 0.5533,
+          "std": 0.0499,
+          "min": 0.4867,
+          "max": 0.6067,
+          "per_seed": [
+            0.6067,
+            0.4867,
+            0.5667
+          ]
+        },
+        "24": {
+          "mean": 0.2933,
+          "std": 0.0237,
+          "min": 0.26,
+          "max": 0.3133,
+          "per_seed": [
+            0.3067,
+            0.26,
+            0.3133
+          ]
+        }
+      },
+      "0.85": {
+        "0": {
+          "mean": 0.9978,
+          "std": 0.0031,
+          "min": 0.9933,
+          "max": 1.0,
+          "per_seed": [
+            1.0,
+            0.9933,
+            1.0
+          ]
+        },
+        "4": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "8": {
+          "mean": 0.96,
+          "std": 0.0094,
+          "min": 0.9467,
+          "max": 0.9667,
+          "per_seed": [
+            0.9467,
+            0.9667,
+            0.9667
+          ]
+        },
+        "16": {
+          "mean": 0.5244,
+          "std": 0.0463,
+          "min": 0.4667,
+          "max": 0.58,
+          "per_seed": [
+            0.58,
+            0.4667,
+            0.5267
+          ]
+        },
+        "24": {
+          "mean": 0.2911,
+          "std": 0.0443,
+          "min": 0.2533,
+          "max": 0.3533,
+          "per_seed": [
+            0.2533,
+            0.2667,
+            0.3533
+          ]
+        }
+      },
+      "0.95": {
+        "0": {
+          "mean": 0.9978,
+          "std": 0.0031,
+          "min": 0.9933,
+          "max": 1.0,
+          "per_seed": [
+            1.0,
+            0.9933,
+            1.0
+          ]
+        },
+        "4": {
+          "mean": 0.9978,
+          "std": 0.0031,
+          "min": 0.9933,
+          "max": 1.0,
+          "per_seed": [
+            0.9933,
+            1.0,
+            1.0
+          ]
+        },
+        "8": {
+          "mean": 0.9667,
+          "std": 0.0054,
+          "min": 0.96,
+          "max": 0.9733,
+          "per_seed": [
+            0.9667,
+            0.96,
+            0.9733
+          ]
+        },
+        "16": {
+          "mean": 0.6178,
+          "std": 0.0708,
+          "min": 0.5333,
+          "max": 0.7067,
+          "per_seed": [
+            0.7067,
+            0.5333,
+            0.6133
+          ]
+        },
+        "24": {
+          "mean": 0.3511,
+          "std": 0.0083,
+          "min": 0.34,
+          "max": 0.36,
+          "per_seed": [
+            0.3533,
+            0.36,
+            0.34
+          ]
+        }
+      },
+      "0.985": {
+        "0": {
+          "mean": 0.9978,
+          "std": 0.0031,
+          "min": 0.9933,
+          "max": 1.0,
+          "per_seed": [
+            0.9933,
+            1.0,
+            1.0
+          ]
+        },
+        "4": {
+          "mean": 0.9978,
+          "std": 0.0031,
+          "min": 0.9933,
+          "max": 1.0,
+          "per_seed": [
+            0.9933,
+            1.0,
+            1.0
+          ]
+        },
+        "8": {
+          "mean": 0.9556,
+          "std": 0.0083,
+          "min": 0.9467,
+          "max": 0.9667,
+          "per_seed": [
+            0.9533,
+            0.9467,
+            0.9667
+          ]
+        },
+        "16": {
+          "mean": 0.6689,
+          "std": 0.0523,
+          "min": 0.6,
+          "max": 0.7267,
+          "per_seed": [
+            0.7267,
+            0.6,
+            0.68
+          ]
+        },
+        "24": {
+          "mean": 0.3822,
+          "std": 0.0191,
+          "min": 0.36,
+          "max": 0.4067,
+          "per_seed": [
+            0.36,
+            0.4067,
+            0.38
+          ]
+        }
+      }
+    },
+    "tilebrane_multitimescale_lru": {
+      "0": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "4": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "8": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "16": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "24": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  },
+  "D-H05": {
+    "hilbertbrane_frozen_linear_T1": {
+      "mean": 1.0,
+      "std": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "per_seed": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "hilbertbrane_frozen_linear_T4_xor": {
+      "mean": 0.7617,
+      "std": 0.0266,
+      "min": 0.73,
+      "max": 0.795,
+      "per_seed": [
+        0.73,
+        0.795,
+        0.76
+      ]
+    },
+    "tilebrane_frozen_no_xdg_T4_xor": {
+      "mean": 1.0,
+      "std": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "per_seed": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "tilebrane_frozen_with_xdg_T4_xor": {
+      "mean": 1.0,
+      "std": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "per_seed": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "D-H06": {
+    "d1_uniform": {
+      "T1_acc": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "T2_delay12_acc": {
+        "mean": 0.8783,
+        "std": 0.0262,
+        "min": 0.855,
+        "max": 0.915,
+        "per_seed": [
+          0.855,
+          0.915,
+          0.865
+        ]
+      }
+    },
+    "d1_8_unaware": {
+      "T1_acc": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "T2_delay12_acc": {
+        "mean": 0.9117,
+        "std": 0.0094,
+        "min": 0.905,
+        "max": 0.925,
+        "per_seed": [
+          0.925,
+          0.905,
+          0.905
+        ]
+      }
+    },
+    "d1_8_aware": {
+      "T1_acc": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "T2_delay12_acc": {
+        "mean": 0.9317,
+        "std": 0.0062,
+        "min": 0.925,
+        "max": 0.94,
+        "per_seed": [
+          0.94,
+          0.93,
+          0.925
+        ]
+      }
+    }
+  },
+  "D-H07": {
+    "distractors_0": {
+      "EProp_ALIF": {
+        "mean": 0.2433,
+        "std": 0.0287,
+        "min": 0.21,
+        "max": 0.28,
+        "per_seed": [
+          0.24,
+          0.28,
+          0.21
+        ]
+      },
+      "Tilebrane_no_Hopfield": {
+        "mean": 0.25,
+        "std": 0.0248,
+        "min": 0.23,
+        "max": 0.285,
+        "per_seed": [
+          0.23,
+          0.235,
+          0.285
+        ]
+      },
+      "Tilebrane_with_Hopfield": {
+        "mean": 0.7583,
+        "std": 0.2013,
+        "min": 0.49,
+        "max": 0.975,
+        "per_seed": [
+          0.49,
+          0.81,
+          0.975
+        ]
+      }
+    },
+    "distractors_4": {
+      "EProp_ALIF": {
+        "mean": 0.2667,
+        "std": 0.0225,
+        "min": 0.235,
+        "max": 0.285,
+        "per_seed": [
+          0.28,
+          0.285,
+          0.235
+        ]
+      },
+      "Tilebrane_no_Hopfield": {
+        "mean": 0.2167,
+        "std": 0.0205,
+        "min": 0.19,
+        "max": 0.24,
+        "per_seed": [
+          0.22,
+          0.19,
+          0.24
+        ]
+      },
+      "Tilebrane_with_Hopfield": {
+        "mean": 0.875,
+        "std": 0.1321,
+        "min": 0.69,
+        "max": 0.99,
+        "per_seed": [
+          0.69,
+          0.945,
+          0.99
+        ]
+      }
+    },
+    "distractors_12": {
+      "EProp_ALIF": {
+        "mean": 0.29,
+        "std": 0.0601,
+        "min": 0.245,
+        "max": 0.375,
+        "per_seed": [
+          0.375,
+          0.245,
+          0.25
+        ]
+      },
+      "Tilebrane_no_Hopfield": {
+        "mean": 0.21,
+        "std": 0.0108,
+        "min": 0.195,
+        "max": 0.22,
+        "per_seed": [
+          0.195,
+          0.215,
+          0.22
+        ]
+      },
+      "Tilebrane_with_Hopfield": {
+        "mean": 0.9783,
+        "std": 0.0131,
+        "min": 0.96,
+        "max": 0.99,
+        "per_seed": [
+          0.985,
+          0.96,
+          0.99
+        ]
+      }
+    }
+  },
+  "D-H08": {
+    "BPTT_GRU_plain": {
+      "TaskA_before": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "TaskB_acc": {
+        "mean": 0.9983,
+        "std": 0.0024,
+        "min": 0.995,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          0.995,
+          1.0
+        ]
+      },
+      "TaskA_after_retention": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "forgetting_drop": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "BPTT_GRU_EWC": {
+      "TaskA_before": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "TaskB_acc": {
+        "mean": 0.9983,
+        "std": 0.0024,
+        "min": 0.995,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          0.995,
+          1.0
+        ]
+      },
+      "TaskA_after_retention": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "forgetting_drop": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "Tilebrane_no_XdG_no_Cons": {
+      "TaskA_before": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "TaskB_acc": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "TaskA_after_retention": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "forgetting_drop": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "Tilebrane_full": {
+      "TaskA_before": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "TaskB_acc": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "TaskA_after_retention": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "forgetting_drop": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "D-H09": {
+    "raw_spike_argmax": {
+      "mean": 0.304,
+      "std": 0.014,
+      "min": 0.286,
+      "max": 0.32,
+      "per_seed": [
+        0.32,
+        0.306,
+        0.286
+      ]
+    },
+    "baseline_calibrated_WTA": {
+      "mean": 0.3,
+      "std": 0.0123,
+      "min": 0.284,
+      "max": 0.314,
+      "per_seed": [
+        0.314,
+        0.302,
+        0.284
+      ]
+    }
+  },
+  "D-H10": {
+    "hilbert": {
+      "mean_path_length_S_to_M": {
+        "mean": 3.0287,
+        "std": 0.0384,
+        "min": 2.9858,
+        "max": 3.0791,
+        "per_seed": [
+          2.9858,
+          3.0791,
+          3.0212
+        ]
+      },
+      "interior_linear_acc": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "motor_linear_decode_acc": {
+        "mean": 0.745,
+        "std": 0.0561,
+        "min": 0.685,
+        "max": 0.82,
+        "per_seed": [
+          0.73,
+          0.685,
+          0.82
+        ]
+      },
+      "fixed_motor_action_acc": {
+        "mean": 0.265,
+        "std": 0.0612,
+        "min": 0.19,
+        "max": 0.34,
+        "per_seed": [
+          0.19,
+          0.265,
+          0.34
+        ]
+      }
+    },
+    "small_world": {
+      "mean_path_length_S_to_M": {
+        "mean": 2.9379,
+        "std": 0.016,
+        "min": 2.916,
+        "max": 2.9539,
+        "per_seed": [
+          2.916,
+          2.9539,
+          2.9438
+        ]
+      },
+      "interior_linear_acc": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "motor_linear_decode_acc": {
+        "mean": 0.71,
+        "std": 0.0286,
+        "min": 0.67,
+        "max": 0.735,
+        "per_seed": [
+          0.67,
+          0.725,
+          0.735
+        ]
+      },
+      "fixed_motor_action_acc": {
+        "mean": 0.22,
+        "std": 0.0648,
+        "min": 0.16,
+        "max": 0.31,
+        "per_seed": [
+          0.19,
+          0.16,
+          0.31
+        ]
+      }
+    },
+    "random": {
+      "mean_path_length_S_to_M": {
+        "mean": 2.8466,
+        "std": 0.0048,
+        "min": 2.8411,
+        "max": 2.8528,
+        "per_seed": [
+          2.8411,
+          2.8528,
+          2.8459
+        ]
+      },
+      "interior_linear_acc": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "motor_linear_decode_acc": {
+        "mean": 0.5533,
+        "std": 0.0131,
+        "min": 0.535,
+        "max": 0.565,
+        "per_seed": [
+          0.56,
+          0.565,
+          0.535
+        ]
+      },
+      "fixed_motor_action_acc": {
+        "mean": 0.2967,
+        "std": 0.0703,
+        "min": 0.2,
+        "max": 0.365,
+        "per_seed": [
+          0.365,
+          0.2,
+          0.325
+        ]
+      }
+    }
+  },
+  "elapsed_s": 300.92
+}

@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.venv/
+venv/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Optional local hardware clone / build outputs (not committed)
+hardware/repos/
+hardware/tools-venv/
+hardware/downloads/

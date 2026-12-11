@@ -1,0 +1,1366 @@
+{
+  "seeds": [
+    201,
+    202,
+    203
+  ],
+  "models": {
+    "Chance": {
+      "T1_classification": {
+        "mean": 0.2267,
+        "std": 0.0554,
+        "min": 0.155,
+        "max": 0.29,
+        "per_seed": [
+          0.235,
+          0.29,
+          0.155
+        ]
+      },
+      "T2_delayed_identity": {
+        "mean": 0.235,
+        "std": 0.0178,
+        "min": 0.22,
+        "max": 0.26,
+        "per_seed": [
+          0.22,
+          0.225,
+          0.26
+        ]
+      },
+      "T3_associative_recall": {
+        "mean": 0.2583,
+        "std": 0.0125,
+        "min": 0.245,
+        "max": 0.275,
+        "per_seed": [
+          0.275,
+          0.255,
+          0.245
+        ]
+      },
+      "T4_context_action": {
+        "mean": 0.225,
+        "std": 0.0147,
+        "min": 0.21,
+        "max": 0.245,
+        "per_seed": [
+          0.21,
+          0.22,
+          0.245
+        ]
+      },
+      "T5_pre_reversal_A": {
+        "mean": 0.2267,
+        "std": 0.0554,
+        "min": 0.155,
+        "max": 0.29,
+        "per_seed": [
+          0.235,
+          0.29,
+          0.155
+        ]
+      },
+      "T5_post_reversal_B": {
+        "mean": 0.2317,
+        "std": 0.0094,
+        "min": 0.225,
+        "max": 0.245,
+        "per_seed": [
+          0.225,
+          0.225,
+          0.245
+        ]
+      },
+      "T6_A_before": {
+        "mean": 0.2633,
+        "std": 0.0471,
+        "min": 0.23,
+        "max": 0.33,
+        "per_seed": [
+          0.23,
+          0.33,
+          0.23
+        ]
+      },
+      "T6_B_acc": {
+        "mean": 0.2783,
+        "std": 0.0189,
+        "min": 0.265,
+        "max": 0.305,
+        "per_seed": [
+          0.265,
+          0.305,
+          0.265
+        ]
+      },
+      "T6_A_retention": {
+        "mean": 0.2233,
+        "std": 0.0278,
+        "min": 0.185,
+        "max": 0.25,
+        "per_seed": [
+          0.25,
+          0.235,
+          0.185
+        ]
+      },
+      "T6_forgetting_drop": {
+        "mean": 0.04,
+        "std": 0.0471,
+        "min": -0.02,
+        "max": 0.095,
+        "per_seed": [
+          -0.02,
+          0.095,
+          0.045
+        ]
+      },
+      "elapsed_s": 0.12
+    },
+    "LinearRidge": {
+      "T1_classification": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "T2_delayed_identity": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "T3_associative_recall": {
+        "mean": 0.2633,
+        "std": 0.0131,
+        "min": 0.245,
+        "max": 0.275,
+        "per_seed": [
+          0.275,
+          0.27,
+          0.245
+        ]
+      },
+      "T4_context_action": {
+        "mean": 0.5417,
+        "std": 0.0317,
+        "min": 0.51,
+        "max": 0.585,
+        "per_seed": [
+          0.585,
+          0.51,
+          0.53
+        ]
+      },
+      "T5_pre_reversal_A": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "T5_post_reversal_B": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "T6_A_before": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "T6_B_acc": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "T6_A_retention": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "T6_forgetting_drop": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "elapsed_s": 0.12
+    },
+    "MLP_2Layer": {
+      "T1_classification": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "T2_delayed_identity": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "T3_associative_recall": {
+        "mean": 0.2517,
+        "std": 0.0062,
+        "min": 0.245,
+        "max": 0.26,
+        "per_seed": [
+          0.25,
+          0.26,
+          0.245
+        ]
+      },
+      "T4_context_action": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "T5_pre_reversal_A": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "T5_post_reversal_B": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "T6_A_before": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "T6_B_acc": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "T6_A_retention": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "T6_forgetting_drop": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "elapsed_s": 2.74
+    },
+    "Hilbertbrane_Mini": {
+      "T1_classification": {
+        "mean": 0.2783,
+        "std": 0.0266,
+        "min": 0.245,
+        "max": 0.31,
+        "per_seed": [
+          0.245,
+          0.28,
+          0.31
+        ]
+      },
+      "T2_delayed_identity": {
+        "mean": 0.23,
+        "std": 0.0108,
+        "min": 0.22,
+        "max": 0.245,
+        "per_seed": [
+          0.22,
+          0.245,
+          0.225
+        ]
+      },
+      "T3_associative_recall": {
+        "mean": 0.25,
+        "std": 0.0082,
+        "min": 0.24,
+        "max": 0.26,
+        "per_seed": [
+          0.25,
+          0.24,
+          0.26
+        ]
+      },
+      "T4_context_action": {
+        "mean": 0.2667,
+        "std": 0.0906,
+        "min": 0.175,
+        "max": 0.39,
+        "per_seed": [
+          0.235,
+          0.39,
+          0.175
+        ]
+      },
+      "T5_pre_reversal_A": {
+        "mean": 0.2783,
+        "std": 0.0266,
+        "min": 0.245,
+        "max": 0.31,
+        "per_seed": [
+          0.245,
+          0.28,
+          0.31
+        ]
+      },
+      "T5_post_reversal_B": {
+        "mean": 0.2367,
+        "std": 0.0062,
+        "min": 0.23,
+        "max": 0.245,
+        "per_seed": [
+          0.23,
+          0.235,
+          0.245
+        ]
+      },
+      "T6_A_before": {
+        "mean": 0.2233,
+        "std": 0.0896,
+        "min": 0.1,
+        "max": 0.31,
+        "per_seed": [
+          0.1,
+          0.31,
+          0.26
+        ]
+      },
+      "T6_B_acc": {
+        "mean": 0.255,
+        "std": 0.0636,
+        "min": 0.21,
+        "max": 0.345,
+        "per_seed": [
+          0.21,
+          0.345,
+          0.21
+        ]
+      },
+      "T6_A_retention": {
+        "mean": 0.225,
+        "std": 0.0813,
+        "min": 0.165,
+        "max": 0.34,
+        "per_seed": [
+          0.17,
+          0.34,
+          0.165
+        ]
+      },
+      "T6_forgetting_drop": {
+        "mean": -0.0017,
+        "std": 0.0703,
+        "min": -0.07,
+        "max": 0.095,
+        "per_seed": [
+          -0.07,
+          -0.03,
+          0.095
+        ]
+      },
+      "elapsed_s": 104.41
+    },
+    "BPTT_GRU": {
+      "T1_classification": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "T2_delayed_identity": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "T3_associative_recall": {
+        "mean": 0.265,
+        "std": 0.0082,
+        "min": 0.255,
+        "max": 0.275,
+        "per_seed": [
+          0.255,
+          0.265,
+          0.275
+        ]
+      },
+      "T4_context_action": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "T5_pre_reversal_A": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "T5_post_reversal_B": {
+        "mean": 0.9967,
+        "std": 0.0047,
+        "min": 0.99,
+        "max": 1.0,
+        "per_seed": [
+          0.99,
+          1.0,
+          1.0
+        ]
+      },
+      "T6_A_before": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "T6_B_acc": {
+        "mean": 0.9983,
+        "std": 0.0024,
+        "min": 0.995,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          0.995,
+          1.0
+        ]
+      },
+      "T6_A_retention": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "T6_forgetting_drop": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "elapsed_s": 26.21
+    },
+    "BPTT_GRU_EWC": {
+      "T1_classification": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "T2_delayed_identity": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "T3_associative_recall": {
+        "mean": 0.265,
+        "std": 0.0082,
+        "min": 0.255,
+        "max": 0.275,
+        "per_seed": [
+          0.255,
+          0.265,
+          0.275
+        ]
+      },
+      "T4_context_action": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "T5_pre_reversal_A": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "T5_post_reversal_B": {
+        "mean": 0.9967,
+        "std": 0.0047,
+        "min": 0.99,
+        "max": 1.0,
+        "per_seed": [
+          0.99,
+          1.0,
+          1.0
+        ]
+      },
+      "T6_A_before": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "T6_B_acc": {
+        "mean": 0.9983,
+        "std": 0.0024,
+        "min": 0.995,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          0.995,
+          1.0
+        ]
+      },
+      "T6_A_retention": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "T6_forgetting_drop": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "elapsed_s": 26.4
+    },
+    "EProp_ALIF": {
+      "T1_classification": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "T2_delayed_identity": {
+        "mean": 0.5283,
+        "std": 0.0193,
+        "min": 0.51,
+        "max": 0.555,
+        "per_seed": [
+          0.555,
+          0.51,
+          0.52
+        ]
+      },
+      "T3_associative_recall": {
+        "mean": 0.2933,
+        "std": 0.0437,
+        "min": 0.26,
+        "max": 0.355,
+        "per_seed": [
+          0.355,
+          0.265,
+          0.26
+        ]
+      },
+      "T4_context_action": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "T5_pre_reversal_A": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "T5_post_reversal_B": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "T6_A_before": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "T6_B_acc": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "T6_A_retention": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "T6_forgetting_drop": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "elapsed_s": 104.4
+    },
+    "Tilebrane_CMS": {
+      "T1_classification": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "T2_delayed_identity": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "T3_associative_recall": {
+        "mean": 0.88,
+        "std": 0.131,
+        "min": 0.695,
+        "max": 0.98,
+        "per_seed": [
+          0.98,
+          0.965,
+          0.695
+        ]
+      },
+      "T4_context_action": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "T5_pre_reversal_A": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "T5_post_reversal_B": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "T6_A_before": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "T6_B_acc": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "T6_A_retention": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "T6_forgetting_drop": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "elapsed_s": 47.92
+    },
+    "Tilebrane_no_Hopfield": {
+      "T1_classification": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "T2_delayed_identity": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "T3_associative_recall": {
+        "mean": 0.2683,
+        "std": 0.0332,
+        "min": 0.24,
+        "max": 0.315,
+        "per_seed": [
+          0.25,
+          0.315,
+          0.24
+        ]
+      },
+      "T4_context_action": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "T5_pre_reversal_A": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "T5_post_reversal_B": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "T6_A_before": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "T6_B_acc": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "T6_A_retention": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "T6_forgetting_drop": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "elapsed_s": 46.27
+    },
+    "Tilebrane_no_XdG": {
+      "T1_classification": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "T2_delayed_identity": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "T3_associative_recall": {
+        "mean": 0.88,
+        "std": 0.131,
+        "min": 0.695,
+        "max": 0.98,
+        "per_seed": [
+          0.98,
+          0.965,
+          0.695
+        ]
+      },
+      "T4_context_action": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "T5_pre_reversal_A": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "T5_post_reversal_B": {
+        "mean": 0.9983,
+        "std": 0.0024,
+        "min": 0.995,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          0.995,
+          1.0
+        ]
+      },
+      "T6_A_before": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "T6_B_acc": {
+        "mean": 0.5,
+        "std": 0.0593,
+        "min": 0.43,
+        "max": 0.575,
+        "per_seed": [
+          0.43,
+          0.495,
+          0.575
+        ]
+      },
+      "T6_A_retention": {
+        "mean": 0.5117,
+        "std": 0.0494,
+        "min": 0.465,
+        "max": 0.58,
+        "per_seed": [
+          0.465,
+          0.49,
+          0.58
+        ]
+      },
+      "T6_forgetting_drop": {
+        "mean": 0.4883,
+        "std": 0.0494,
+        "min": 0.42,
+        "max": 0.535,
+        "per_seed": [
+          0.535,
+          0.51,
+          0.42
+        ]
+      },
+      "elapsed_s": 46.59
+    },
+    "Tilebrane_no_Cons": {
+      "T1_classification": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "T2_delayed_identity": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "T3_associative_recall": {
+        "mean": 0.88,
+        "std": 0.131,
+        "min": 0.695,
+        "max": 0.98,
+        "per_seed": [
+          0.98,
+          0.965,
+          0.695
+        ]
+      },
+      "T4_context_action": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "T5_pre_reversal_A": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "T5_post_reversal_B": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "T6_A_before": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "T6_B_acc": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "T6_A_retention": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "T6_forgetting_drop": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "elapsed_s": 47.29
+    },
+    "Tilebrane_no_MultiTS": {
+      "T1_classification": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "T2_delayed_identity": {
+        "mean": 0.3183,
+        "std": 0.0272,
+        "min": 0.28,
+        "max": 0.34,
+        "per_seed": [
+          0.34,
+          0.335,
+          0.28
+        ]
+      },
+      "T3_associative_recall": {
+        "mean": 0.8833,
+        "std": 0.1156,
+        "min": 0.72,
+        "max": 0.97,
+        "per_seed": [
+          0.97,
+          0.96,
+          0.72
+        ]
+      },
+      "T4_context_action": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "T5_pre_reversal_A": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "T5_post_reversal_B": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "T6_A_before": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "T6_B_acc": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "T6_A_retention": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "T6_forgetting_drop": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "elapsed_s": 47.12
+    }
+  },
+  "total_elapsed_s": 499.6
+}

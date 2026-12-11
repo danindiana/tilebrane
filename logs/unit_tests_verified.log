@@ -1,0 +1,16 @@
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-7.2.2, pluggy-1.7.0 -- /workspace/Downloads/1796921225_tenstorrent-grayskull-build-env_2026-12-10/repos/tt-metal/python_env/bin/python3
+cachedir: .pytest_cache
+rootdir: /workspace/Downloads/TILEBRANE-CMS-v0.1.0
+plugins: timeout-2.2.0, dash-2.15.0
+collecting ... collected 7 items
+
+tests/test_suite.py::test_task_shapes_and_class_balance PASSED           [ 14%]
+tests/test_suite.py::test_t3_and_t4_defeat_linear_classifier PASSED      [ 28%]
+tests/test_suite.py::test_q12_dead_zone_and_stochastic_rounding_unbiased PASSED [ 42%]
+tests/test_suite.py::test_hilbertbrane_mini_graph_invariants PASSED      [ 57%]
+tests/test_suite.py::test_local_models_use_zero_autograd_and_learn_t1 PASSED [ 71%]
+tests/test_suite.py::test_bptt_and_mlp_sanity_on_t1 PASSED               [ 85%]
+tests/test_suite.py::test_seed_isolation PASSED                          [100%]
+
+============================== 7 passed in 1.42s ===============================

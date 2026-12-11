@@ -1,0 +1,15 @@
+diff --git a/tt_metal/hw/CMakeLists.txt b/tt_metal/hw/CMakeLists.txt
+index 9ba5bdb..6455690 100644
+--- a/tt_metal/hw/CMakeLists.txt
++++ b/tt_metal/hw/CMakeLists.txt
+@@ -24,7 +24,9 @@ set(SFPI_x86_64_Linux_RELEASE
+     "v6.0.0/sfpi-release.tgz"
+     "d837d26a2312d27815179995fdea83bd"
+ )
+-if(DEFINED SFPI_${CMAKE_HOST_SYSTEM_PROCESSOR}_${CMAKE_HOST_SYSTEM_NAME}_RELEASE)
++if(EXISTS "${PROJECT_SOURCE_DIR}/runtime/sfpi/compiler/bin/riscv32-unknown-elf-g++")
++    message(STATUS "Using pre-installed SFPI toolchain in ${PROJECT_SOURCE_DIR}/runtime/sfpi")
++elseif(DEFINED SFPI_${CMAKE_HOST_SYSTEM_PROCESSOR}_${CMAKE_HOST_SYSTEM_NAME}_RELEASE)
+     set(SFPI_RELEASE "${SFPI_${CMAKE_HOST_SYSTEM_PROCESSOR}_${CMAKE_HOST_SYSTEM_NAME}_RELEASE}")
+     list(GET SFPI_RELEASE 0 SFPI_FILE)
+     list(GET SFPI_RELEASE 1 SFPI_MD5)

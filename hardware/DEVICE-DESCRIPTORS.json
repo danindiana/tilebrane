@@ -1,0 +1,58 @@
+{
+  "host": {
+    "os": "Ubuntu 22.04.5 LTS",
+    "kernel": "6.8.0-149-generic",
+    "cpu_model": "AMD Ryzen 7 7700 8-Core Processor (16 threads)",
+    "ram_gib": 61,
+    "cuda_gpu": null
+  },
+  "driver_and_firmware": {
+    "tt_kmd_version": "1.33",
+    "tt_firmware_bundle": "80.17.0.0",
+    "tt_arc_fw_version": "1.7.0.0",
+    "tt_metal_tag": "v0.55.0",
+    "sfpi_version": "v6.0.0 (0ede90d4, GCC 12.2.0 -mcpu=tt-gs)"
+  },
+  "accelerators": [
+    {
+      "device_id": 0,
+      "card_type": "e150",
+      "pci_device_id": "1e52:faca",
+      "pci_subsystem_id": "1e52:0003",
+      "arch": "Arch.GRAYSKULL",
+      "compute_with_storage_grid_size": "12x9",
+      "worker_tensix_cores": 108,
+      "dram_grid_size": "8x1",
+      "dram_speed_mhz": 3700,
+      "aiclk_idle_mhz": 250,
+      "aiclk_fmax_mhz": 1202,
+      "tdp_limit_w": 170,
+      "thermal_throttle_c": 75,
+      "thermal_trip_c": 83,
+      "pcie_current_link": "16.0 GT/s PCIe x16 (Gen4 x16)",
+      "pcie_max_link": "16.0 GT/s PCIe x16",
+      "native_tile_shape": [32, 32],
+      "default_ttnn_memory_config": "DRAM_MEMORY_CONFIG (LPDDR4 interleaved)"
+    },
+    {
+      "device_id": 1,
+      "card_type": "e75",
+      "pci_device_id": "1e52:faca",
+      "pci_subsystem_id": "1e52:0007",
+      "arch": "Arch.GRAYSKULL",
+      "compute_with_storage_grid_size": "11x8",
+      "worker_tensix_cores": 88,
+      "dram_grid_size": "8x1",
+      "dram_speed_mhz": 3200,
+      "aiclk_idle_mhz": 250,
+      "aiclk_fmax_mhz": 1000,
+      "tdp_limit_w": 56,
+      "thermal_throttle_c": 75,
+      "thermal_trip_c": 83,
+      "pcie_current_link": "8.0 GT/s PCIe x4 (Gen3 x4, slot-limited)",
+      "pcie_max_link": "16.0 GT/s PCIe x16",
+      "native_tile_shape": [32, 32],
+      "default_ttnn_memory_config": "DRAM_MEMORY_CONFIG (LPDDR4 interleaved)"
+    }
+  ]
+}

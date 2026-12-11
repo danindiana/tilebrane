@@ -1,0 +1,101 @@
+{
+  "batch_size_reference": 32,
+  "models": {
+    "Chance": {
+      "learnable_params": 0,
+      "fixed_structural_params": 0,
+      "optimizer_or_consolidation_params": 0,
+      "dynamic_state_floats_per_sample": 0,
+      "trace_floats_per_sample": 0,
+      "t1_train_examples": 400,
+      "t1_epochs": 0,
+      "t1_opt_steps": 0,
+      "flops_per_sample_T8_fwd": 0,
+      "supervision": "None (uniform random class in {0,1,2,3})"
+    },
+    "LinearRidge": {
+      "learnable_params": 260,
+      "fixed_structural_params": 0,
+      "optimizer_or_consolidation_params": 0,
+      "dynamic_state_floats_per_sample": 64,
+      "trace_floats_per_sample": 0,
+      "t1_train_examples": 400,
+      "t1_epochs": 1,
+      "t1_opt_steps": 1,
+      "flops_per_sample_T8_fwd": 520,
+      "supervision": "Exact 4-class one-hot target Y via closed-form Ridge normal equations; non-causal whole-episode mean + final tick"
+    },
+    "MLP_2Layer": {
+      "learnable_params": 8836,
+      "fixed_structural_params": 0,
+      "optimizer_or_consolidation_params": 17672,
+      "dynamic_state_floats_per_sample": 128,
+      "trace_floats_per_sample": 0,
+      "t1_train_examples": 400,
+      "t1_epochs": 25,
+      "t1_opt_steps": 325,
+      "flops_per_sample_T8_fwd": 17408,
+      "supervision": "Exact cross-entropy backprop via Adam; non-causal whole-episode mean + final tick"
+    },
+    "Hilbertbrane_Mini": {
+      "learnable_params": 6336,
+      "fixed_structural_params": 8384,
+      "optimizer_or_consolidation_params": 1,
+      "dynamic_state_floats_per_sample": 4608,
+      "trace_floats_per_sample": 6336,
+      "t1_train_examples": 400,
+      "t1_epochs": 2,
+      "t1_opt_steps": 800,
+      "flops_per_sample_T8_fwd": 134144,
+      "supervision": "Scalar 1-bit trial reward R in {0,1} minus running baseline; Q12 deterministic quantization; motor fan-in k=3"
+    },
+    "BPTT_GRU": {
+      "learnable_params": 62724,
+      "fixed_structural_params": 0,
+      "optimizer_or_consolidation_params": 125448,
+      "dynamic_state_floats_per_sample": 128,
+      "trace_floats_per_sample": 2688,
+      "t1_train_examples": 400,
+      "t1_epochs": 25,
+      "t1_opt_steps": 325,
+      "flops_per_sample_T8_fwd": 984064,
+      "supervision": "Exact cross-entropy BPTT through all T ticks via Adam; raw 32-D inputs only (no channel priors)"
+    },
+    "BPTT_GRU_EWC": {
+      "learnable_params": 62724,
+      "fixed_structural_params": 0,
+      "optimizer_or_consolidation_params": 250896,
+      "dynamic_state_floats_per_sample": 128,
+      "trace_floats_per_sample": 2688,
+      "t1_train_examples": 400,
+      "t1_epochs": 25,
+      "t1_opt_steps": 325,
+      "flops_per_sample_T8_fwd": 984064,
+      "supervision": "Exact cross-entropy BPTT + task-boundary consolidation call (empirical diagonal Fisher on Task A, lambda=400)"
+    },
+    "EProp_ALIF": {
+      "learnable_params": 20996,
+      "fixed_structural_params": 640,
+      "optimizer_or_consolidation_params": 0,
+      "dynamic_state_floats_per_sample": 388,
+      "trace_floats_per_sample": 20768,
+      "t1_train_examples": 400,
+      "t1_epochs": 25,
+      "t1_opt_steps": 325,
+      "flops_per_sample_T8_fwd": 335872,
+      "supervision": "4-D output error vector delta = softmax(y) - y_oh broadcast via fixed random B_dfa; strictly forward-local eligibility traces (plain SGD, no RMSprop)"
+    },
+    "Tilebrane_CMS": {
+      "learnable_params": 21012,
+      "fixed_structural_params": 1152,
+      "optimizer_or_consolidation_params": 62992,
+      "dynamic_state_floats_per_sample": 368,
+      "trace_floats_per_sample": 20480,
+      "t1_train_examples": 400,
+      "t1_epochs": 25,
+      "t1_opt_steps": 325,
+      "flops_per_sample_T8_fwd": 328704,
+      "supervision": "4-D output error vector broadcast via fixed B_dfa + per-synapse local RMSprop + task-boundary consolidate() + architectural channel-index priors (ch 28/29 for XdG & Hopfield write/query, ch 0..23 keys, ch 24..27 values)"
+    }
+  }
+}
