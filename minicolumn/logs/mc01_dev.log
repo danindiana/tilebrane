@@ -1,0 +1,18 @@
+part A
+  A d=4 done
+  A d=8 done
+  A d=16 done
+  A d=32 done
+  A d=64 done
+  A d=128 done
+part B
+part C
+  C d=4 done
+  C d=8 done
+  C d=16 done
+  C d=32 done
+wrote <workspace>/results/mc01_dev.json
+
+real	1m4.190s
+user	1m45.217s
+sys	2m7.347s
